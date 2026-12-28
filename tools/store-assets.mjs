@@ -80,7 +80,11 @@ const centre = (expr) => `const el = ${expr}; if (!el) return null; const r = el
 // the library, light: the lens on a line with its branches
 let p = await page(1440, 900, { dsf: 2 });
 await p.go('/__store/demo-seed.html?view=cards&to=/all'); await p.until(ready);
-meta.targets.library = await p.ev(centre(`document.querySelector('#band .line-node[data-line="design"]')`));
+meta.targets.library = await p.ev(`const node = document.querySelector('#band .line-node[data-line="design"]'); if (!node) return null;
+  // midway between the line's bullet and the end of its longest branch name, so the lens holds the track and the names
+  const box = node.getBoundingClientRect(), left = node.querySelector('.bullet').getBoundingClientRect().left;
+  const right = Math.max(...[...node.querySelectorAll('.stop-name')].map((n) => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().right; }));
+  return { x: Math.round((left + right) / 2), y: Math.round(box.top + box.height / 2) };`);
 await p.shot('library.png', RAW);
 // the network map: the lens on a station shaped for its kind (a document's pentagon)
 await p.ev(`document.querySelector('[data-view=map]').click();`); await p.until(`return document.querySelectorAll('svg.netmap .map-stop').length > 6`);
