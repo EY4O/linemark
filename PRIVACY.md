@@ -1,6 +1,6 @@
 # Linemark privacy policy
 
-**Effective date:** 10 October 2026
+**Effective date:** 27 December 2026
 
 Linemark is a bookmark manager for Chrome and other Chromium browsers. It is **local by default**: your library lives on your own computer, and the developer of Linemark never receives any of your data.
 
