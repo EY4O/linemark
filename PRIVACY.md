@@ -99,4 +99,4 @@ If this policy changes, the effective date above will change too. Material chang
 
 ## Contact
 
-Questions about privacy: **[iamlooneth@gmail.com](mailto:iamlooneth@gmail.com)**
+Questions about privacy: **[support@eternalpose.io](mailto:support@eternalpose.io)**

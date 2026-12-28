@@ -113,7 +113,7 @@ The screenshots are composed slides (`store/promo/slides.html`) over captures of
 
 It is served by GitHub Pages straight from this repository's `docs/` folder (custom domain `linemark.eternalpose.io`, set in `docs/CNAME`), so changing `docs/privacy.html` and pushing publishes it. The old address, ey4o.github.io/linemark-site/, redirects there.
 
-> The contact address in `PRIVACY.md` and `docs/privacy.html` is iamlooneth@gmail.com.
+> The contact address in `PRIVACY.md` and `docs/privacy.html` is support@eternalpose.io.
 
 ---
 

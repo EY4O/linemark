@@ -26,7 +26,7 @@ Build the packages with `node tools/package.mjs` and upload `dist/edge-<version>
 
 - **Category:** Productivity
 - **Website:** `https://linemark.eternalpose.io/`
-- **Support contact:** `https://github.com/EY4O/linemark/issues` (or iamlooneth@gmail.com)
+- **Support contact:** `https://github.com/EY4O/linemark/issues` (or support@eternalpose.io)
 - **Mature content:** no
 
 ## Privacy
