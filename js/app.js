@@ -6,7 +6,7 @@ import * as Sync from './sync.js';
 import * as AI from './ai.js';
 import { chime } from './chime.js';
 import { shapeIcon, shapePath, shapeOf, TYPE_NAME, SHAPES } from './shapes.js';
-import { lineBulletHTML, iconSvg, searchIcons, cleanEmoji, loadIcons, usesIcons, brandSvg, brandTitle, searchBrands } from './bullets.js';
+import { lineBulletHTML, bulletFace, iconSvg, searchIcons, cleanEmoji, loadIcons, usesIcons, brandSvg, brandTitle, searchBrands } from './bullets.js';
 import { icon } from './icons.js';
 import { esc, $, $$, debounce, toast, openMenu, closeMenu, isMenuOpen, menuItem, place, armConfirm, relTime, fullDate, plural, download, pickFile } from './ui.js';
 
@@ -376,12 +376,10 @@ function renderBand() {
     const here = r.kind === 'c' && r.id === c.id;
     return `<div class="line-node${S.fresh?.includes(c.id) ? ' fresh' : ''}" data-line="${c.id}">
       <div class="stop line-stop${c.smart ? ' smart' : ''}" ${here ? 'data-current' : ''} style="--c:${c.color}" draggable="${renaming ? 'false' : 'true'}" data-drop="line" data-id="${c.id}"${c.smart ? ' data-smart="1"' : ''}>
-        ${kids.length
-          ? `<button class="twisty${open ? ' open' : ''}" data-act="twisty" aria-expanded="${!!open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(c.name)}">${icon('chevronRight', 14)}</button>`
-          : '<span class="twisty none" aria-hidden="true"></span>'}
         ${renaming
           ? `${lineBullet(c, 20)}<input class="rename" value="${esc(c.name)}" aria-label="Line name" maxlength="80">`
           : `<a class="stop-link" href="#/c/${c.id}" ${here ? 'aria-current="page"' : ''} draggable="false"${depth ? ` data-depth="${depth}" data-path="${esc(M.linePathOf(S.collections, c.id).join(' › '))}"` : ''}>${lineBullet(c, 20)}<span class="stop-name" dir="auto">${esc(c.name)}</span></a>`}
+        ${kids.length ? `<button class="twisty${open ? ' open' : ''}" data-act="twisty" aria-expanded="${!!open}" aria-label="${open ? 'Collapse' : 'Expand'} ${esc(c.name)}">${icon('chevronRight', 14)}</button>` : ''}
         <span class="count" data-k="${c.id}">${n ? n.toLocaleString() : ''}</span>
         <button class="more" data-act="line-menu" aria-haspopup="menu" aria-label="Options for ${esc(c.name)}" title="Options (F2 renames)">${icon('more', 16)}</button>
       </div>
@@ -558,7 +556,7 @@ function renderSubbar() {
     </div>` : ''}
     <span class="spacer"></span>
     ${extra}
-    ${sizeable && !extra.includes('data-act="empty-trash"') && !extra.includes('data-act="dedupe"') && !extra.includes('data-act="recheck"') ? `<label class="size-ctl" title="Card size">${icon('image', 15)}<input type="range" id="size" min="180" max="420" step="10" value="${S.ui.size}" aria-label="Card size">${icon('image', 19)}</label>` : ''}
+    ${sizeable && !extra.includes('data-act="empty-trash"') && !extra.includes('data-act="dedupe"') && !extra.includes('data-act="recheck"') ? `<label class="size-ctl" title="Card size">${icon('image', 15)}<input type="range" id="size" min="180" max="420" step="10" value="${S.ui.size}" style="--fill:${sizeFill()}" aria-label="Card size">${icon('image', 19)}</label>` : ''}
     ${S.route.kind === 'trash' || S.route.kind === 'duplicates' ? '' : `<span class="select-wrap">
       <select id="sort" aria-label="Sort">
         ${[['newest', 'Newest first'], ['oldest', 'Oldest first'], ['updated', 'Recently edited'], ['title', 'Title A–Z'], ['site', 'By site']].map(([v, l]) => `<option value="${v}" ${S.ui.sort === v ? 'selected' : ''}>${l}</option>`).join('')}
@@ -569,14 +567,39 @@ function renderSubbar() {
 
 // ======================= content =======================
 
+// How far along its track the card-size slider stands (180 to 420).
+const sizeFill = () => `${((S.ui.size - 180) / 240) * 100}%`;
+
 // The site a link belongs to: its own, or for a saved image, the page it was saved from (an image server's name
 // says nothing about where it was found).
 const siteUrl = (b) => b.fromUrl || b.url;
 
+// The drawing on a placeholder cover: a stretch of the map in the cover's own two colours, with the link as a station
+// in the shape of its kind. The address picks the route, so a link always gets the same one. Tracks keep to the upper
+// part, clear of the site's name, and stations to the right two thirds, which every crop of the cover shows.
+// Each route: its path from a height y, where the link's station stands, a smaller stop on the way (or none), and
+// which way the quieter lines beside it are offset.
+const ROUTES = [
+  (y) => ({ d: `M-20 ${y}H132L176 ${y + 44}H340`, at: [236, y + 44], stop: [116, y], side: [0, -1] }),
+  (y) => ({ d: `M-20 ${y}H84L128 ${y + 44}H340`, at: [212, y + 44], stop: [264, y + 44], side: [0, -1] }),
+  (y) => ({ d: `M-20 ${y}H176L220 ${y - 44}V-20`, at: [132, y], side: [-1, -1] }),
+  (y) => ({ d: `M-20 ${y + 16}H164L196 ${y - 16}H340`, at: [250, y - 16], stop: [128, y + 16], side: [0, 1] }),
+  (y) => ({ d: `M112 -20V${y - 14}L156 ${y + 30}H340`, at: [236, y + 30], side: [1, -1] }),
+  (y) => ({ d: `M-20 ${y}H340`, at: [208, y], stop: [120, y], side: [0, -1] }),
+];
+function coverArt(b) {
+  let h = 2166136261;
+  for (const ch of b.url) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; // spread, so similar addresses still differ
+  const { d, at, stop, side } = ROUTES[h % ROUTES.length](38 + ((h >>> 8) % 3) * 8);
+  const beside = [19, 38].slice(0, 1 + ((h >>> 12) % 2)).map((o) => `<path class="beside" d="${d}" transform="translate(${side[0] * o} ${side[1] * o})"/>`).join('');
+  return `<svg class="ph-art" viewBox="0 0 320 200" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">${beside}<path class="run" d="${d}"/>${stop ? `<circle class="stn" cx="${stop[0]}" cy="${stop[1]}" r="5"/>` : ''}<path class="here" d="${shapePath(shapeOf(b.type), at[0], at[1], 13)}"/></svg>`;
+}
+
 function coverHTML(b, col) {
   const host = M.hostOf(siteUrl(b));
   const color = col?.color || M.colorFor(host);
-  const ph = `<div class="ph" style="--pc:${color};--pi:${M.bulletInk(color)}"><span class="fav-tile">${favImg(siteUrl(b), 24) || esc((host[0] || '?').toUpperCase())}</span><span class="ph-host">${esc(host || b.url).replace(/\./g, '.<wbr>')}</span></div>`;
+  const ph = `<div class="ph" style="--pc:${color};--pi:${M.bulletInk(color)}">${coverArt(b)}<span class="fav-tile">${favImg(siteUrl(b), 24) || esc((host[0] || '?').toUpperCase())}</span><span class="ph-host">${esc(host || b.url).replace(/\./g, '.<wbr>')}</span></div>`;
   if (b.cover?.startsWith('media:')) return `<img alt="" data-media="${esc(b.cover.slice(6))}" decoding="async">` + `<template>${ph}</template>`;
   // A cover that still points at a website is never loaded from it; it shows the placeholder until stored.
   return ph;
@@ -1003,6 +1026,13 @@ async function exportWrapped() {
 // off their parent on a stem in its colour (as in the sidebar), and a link on more than one line is an interchange:
 // its stations stand in one column, joined by a transfer bar, as interchanges are drawn on a metro map.
 const MAP = { label: 236, step: 104, row: 124, top: 112, max: 14, name: 26 };
+// A line's face on its map bullet, the same as in the sidebar: its icon or logo, its emoji, or its letters.
+function lineFace(c, x, y) {
+  const face = bulletFace(c);
+  if (face.cls.includes('has-icon')) return face.html.replace('<svg class="ic"', `<svg class="lb-icon" x="${x - 7.5}" y="${y - 7.5}" width="15" height="15"`);
+  if (face.cls.includes('has-emoji')) return `<text class="lb-code" x="${x}" y="${y + 4.5}" style="font-size:13px">${face.html.replace(/<[^>]+>/g, '')}</text>`;
+  return `<text class="lb-code" x="${x}" y="${y + 4}">${face.html}</text>`;
+}
 function mapHTML(list) {
   const visible = new Set(list.map((b) => b.id));
   const items = new Map(); // line id ('' = unsorted) -> [{ b, inter }]
@@ -1073,7 +1103,7 @@ function mapHTML(list) {
       ${stem}
       <a class="line-label" href="${href}" aria-label="Line ${esc(c.name)}">
         <rect class="hit" x="${r.bx - 18}" y="${r.y - 22}" width="${MAP.label - r.bx - 4}" height="44" rx="8"/>
-        <circle class="lb" cx="${r.bx}" cy="${r.y}" r="12"/>${r.unsorted ? '' : `<text class="lb-code" x="${r.bx}" y="${r.y + 4}">${esc(c.code || M.codeFor(c.name))}</text>`}
+        <circle class="lb" cx="${r.bx}" cy="${r.y}" r="12"/>${r.unsorted ? '' : lineFace(c, r.bx, r.y)}
         <text class="lb-name" x="${r.bx + 20}" y="${r.y + 5}">${esc(cut(c.name, Math.max(8, 24 - r.depth * 2)))}</text>
       </a>
     </g>`;
@@ -1109,8 +1139,8 @@ function mapHTML(list) {
     const mark = fav
       ? `<image class="st-fav" href="${esc(fav)}" x="${ix}" y="${ly - 11}" width="13" height="13"/>`
       : `<rect class="st-tile" x="${ix}" y="${ly - 11}" width="13" height="13" rx="3"/><text class="st-letter" x="${ix + 6.5}" y="${ly - 1.5}">${esc((host[0] || '?').toUpperCase())}</text>`;
-    // a lower name runs back to the left, so near the name column it is cut to fit (about 6.4px a character, at 30°)
-    const room = below ? Math.floor(((x - 8 - MAP.label) / 0.866 - 17) / 6.4) : MAP.name;
+    // a lower name runs back to the left, so near the name column it is cut to fit (about 6.8px a character, at 30°)
+    const room = below ? Math.floor(((x - 8 - MAP.label) / 0.866 - 17) / 6.8) : MAP.name;
     const nameText = esc(cut(b.title, Math.max(6, Math.min(MAP.name, room))));
     return `<a class="map-stop${inter ? ' inter' : ''}${b.createdAt > recent ? ' new' : ''}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" data-id="${esc(b.id)}" data-row="${r.i}" aria-label="${esc(b.title)}${inter ? ' (interchange)' : ''}">
         <circle class="hit" cx="${x}" cy="${r.y}" r="22"/>
@@ -2252,7 +2282,7 @@ async function offerSuggestions(b) {
   const status = await AI.aiStatus();
   if (status === 'unavailable' || S.editing !== b.id || !$('#d-ai')) return;
   box.hidden = false;
-  box.innerHTML = `<button type="button" class="btn sm" id="d-suggest">${icon('sparkles', 15)} Suggest line, tags and summary</button><span class="hint">Uses ${M.BROWSER}’s built-in AI on this computer. Nothing is sent anywhere.${status === 'downloadable' ? ' The first time, ${M.BROWSER} downloads its model.' : ''}</span>`;
+  box.innerHTML = `<button type="button" class="btn sm" id="d-suggest">${icon('sparkles', 15)} Suggest line, tags and summary</button><span class="hint">Uses ${M.BROWSER}’s built-in AI on this computer. Nothing is sent anywhere.${status === 'downloadable' ? ` The first time, ${M.BROWSER} downloads its model.` : ''}</span>`;
   $('#d-suggest').addEventListener('click', async () => {
     const btn = $('#d-suggest');
     btn.disabled = true;
@@ -2936,6 +2966,7 @@ function bindEvents() {
   $('#subbar').addEventListener('input', (e) => {
     if (e.target.id === 'size') {
       S.ui.size = +e.target.value;
+      e.target.style.setProperty('--fill', sizeFill());
       $('#grid')?.style.setProperty('--card-w', S.ui.size + 'px');
       saveUI();
     }

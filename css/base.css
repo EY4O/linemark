@@ -220,6 +220,7 @@ kbd {
 .textarea { resize: vertical; min-height: 64px; line-height: 1.5; }
 .input:hover, .textarea:hover { border-color: var(--ink-3); }
 .input:focus, .textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.input:focus-visible, .textarea:focus-visible, .tags-input input:focus-visible { outline-color: transparent; } /* the border and halo are the focus mark; the outline stays for forced colours */
 .input::placeholder, .textarea::placeholder { color: var(--ink-3); opacity: 1; }
 
 /* ---------- picker button (line select) ---------- */
@@ -237,7 +238,7 @@ kbd {
 }
 .picker:hover { border-color: var(--ink-3); }
 .picker .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 560; }
-.picker .ic { color: var(--ink-3); }
+.picker > .ic { color: var(--ink-3); } /* its own chevron, not the icon inside a line's bullet */
 
 /* ---------- tag input ---------- */
 .tags-input {
@@ -299,9 +300,9 @@ kbd {
   color: var(--ink);
 }
 .menu-item:hover, .menu-item.active { background: var(--hover); }
-.menu-item .ic { color: var(--ink-3); }
+.menu-item > .ic { color: var(--ink-3); }
 .menu-item.danger { color: var(--danger); }
-.menu-item.danger .ic { color: currentColor; }
+.menu-item.danger > .ic { color: currentColor; }
 .menu-item .check { margin-left: auto; color: var(--brand-text); }
 .menu-sep { height: 1px; margin: 5px 4px; background: var(--rule); }
 .menu-search { margin: 2px 2px 6px; width: calc(100% - 4px); }

@@ -458,7 +458,7 @@ Dark theme keeps the same roles with re-tuned values (see the sidecar); the band
 
 A two-column shell: the 268px signage band on the left, the work area filling the rest at full viewport height. The work area stacks the station sign (20/28px padding, 4px line-colour stripe along its bottom edge), a sub-bar on the ground colour (min 52px, hairline beneath) carrying the view switch, filters, size slider and sort, then the scrolling content area (24px top, 28px sides, 120px bottom clearance for the bulk bar).
 
-The card grid auto-fills columns of minimum `--card-w` (260px default, driven live by the card-size slider) with 22px row and 18px column gaps. Covers are locked to one ratio (16:10) in cards and list; only the moodboard lets covers keep their natural height in CSS columns. List rows put a 172px cover at the left; headlines are 46px hairline-separated rows inside one bordered container. The Broken links view opens with a three-column legend (columns of min 240px, 10/28px gaps) above the grid.
+The card grid auto-fills columns of minimum `--card-w` (260px default, driven live by the card-size slider) with 22px row and 18px column gaps. Cards in a row share a height, with their tags and site line on one baseline at the bottom. Covers are locked to one ratio (16:10) in cards; only the moodboard lets covers keep their natural height in CSS columns. List rows put a 172px cover at the left, at least 16:10 and stretched to the row's full height; headlines are 46px hairline-separated rows inside one bordered container. From 1200px, headlines keep columns: tags (right-aligned), site, date, then marks (type, star, health). With a mouse, a row's actions take the marks' place on hover. The Broken links view opens with a three-column legend (columns of min 240px, 10/28px gaps) above the grid.
 
 The edit drawer is a 440px right sheet. The bulk bar and toasts float as pills centred on the work area, bottom 22px and 84px.
 
@@ -486,7 +486,7 @@ Dark theme deepens all three (see the sidecar).
 
 One radius scale, nothing off it: 2px for track (sidebar stems, drop bars), 4px for small marks (favicons, kbd keys, the snippet label, highlight marks, the line twisty and options buttons, the rename field, the popup cover switch), 6px for controls (buttons, fields, menu items, stops, view segments, the list-view favicon tile, popup thumbnail), 8px for the segmented control's outer shell, and 10px for cards, tiles, menus, containers and the scan-status panel. Covers inside a 1px-bordered card use `--r-inner` (10px minus the border) so the image corner sits exactly inside the card corner. Full pills for things that travel, filter or report (search, station-level Add link, toasts, bulk bar, tag pills, chips, health chips, switches, progress bars), and perfect circles reserved for line bullets and colour swatches. Hairline borders (1px) define edges; the only heavier strokes are the 4px line stripes, the 3px sidebar stems, and bullet rings.
 
-The line tree draws real track: child lines hang off a 3px stem in the parent's colour, with a 3px spur into each child stop. The first two levels indent 20px each; deeper levels step only 6px, so their stems run side by side as a bundle of colours (the path, read left to right), and past the eighth level indenting stops, so a name always keeps its room. A nested stop whose name is cut off, or that sits three or more levels deep, shows its full path ("This › Is › A › B") in a band-black tooltip beside the band on hover and on keyboard focus.
+The line tree draws real track: child lines hang off a 3px stem in the parent's colour, with a 3px spur into each child stop. The stem drops from the middle of the parent's bullet, and the spur runs right up to the child's. Line bullets stand in one column with the system stops' bullets; the chevron that folds a line's branches sits at the right, before the count. The first two levels indent about 25px each; deeper levels step only 6px, so their stems run side by side as a bundle of colours (the path, read left to right), and past the eighth level indenting stops, so a name always keeps its room. A nested stop whose name is cut off, or that sits three or more levels deep, shows its full path ("This › Is › A › B") in a band-black tooltip beside the band on hover and on keyboard focus.
 
 ## Components
 
@@ -516,7 +516,7 @@ The header of the work area: a 46px bullet, the station name in Display, a count
 
 ### Signage Band / Stops
 - **Stop:** 36px row, 20px bullet, band-ink label, tabular count in band-ink-2; hover lifts to band-hover.
-- **Line row:** a row holding real controls side by side: a twisty button (aria-expanded) for lines with children, the stop link whose hit area fills the whole row, the count, and a "more" options button that replaces the count on hover or focus. Keyboard focus on the link rings the whole row. On touch screens the twisty is 32px with an invisible 44px tap ring, as is the card selection box. F2 on a line row renames it in place (a 26px ember-bordered field on band black).
+- **Line row:** a row holding real controls side by side: the stop link whose hit area fills the whole row, a twisty button (aria-expanded) for lines with children, the count, and a "more" options button that replaces the count on hover or focus. Keyboard focus on the link rings the whole row. On touch screens the twisty is 32px with an invisible 44px tap ring, as is the card selection box. F2 on a line row renames it in place (a 26px ember-bordered field on band black).
 - **Current stop:** band-active fill, 650 weight, and a ring around the bullet (2px band-active gap, 2px line-colour ring). Marked for assistive tech with aria-current. There is no side tab or edge bar.
 - **Broken links stop:** a solid danger-red bullet with a white alert mark, directly under Favorites. It exists only while at least one link is dead, moved or unverified.
 - **Drag targets:** a 1px inset ring in the line colour for drop-into; a 2px orange bar for drop-before/after.
@@ -542,7 +542,8 @@ The header of the work area: a 46px bullet, the station name in Display, a count
 - **Corner Style:** 10px; covers clip to the top corners.
 - **Background:** surface, with a hairline border.
 - **Shadow Strategy:** Rest, Lift on hover (see Elevation).
-- **Cover:** 16:10, screenshots anchored top-centre; with no image, a placeholder in the line colour carrying a white favicon tile and the host name in Cover Host type.
+- **Cover:** 16:10, screenshots anchored top-centre; with no image, a placeholder in the line colour carrying a white favicon tile and the host name in Cover Host type, kept clear of the line bullet on the cover's edge.
+- **Placeholder drawing:** behind the tile, a stretch of the map in the cover's two colours only (the line colour and its bullet ink): one 9px track at 42%, one or two quieter tracks beside it at 13%, turning at 45°, and the link as a station in the shape of its kind (link, article, video, document, image). One of six routes, picked from the address, so a link always keeps its drawing. Tracks stay in the upper part, never behind the host name; stations stay in the part every crop shows. Decorative, hidden from assistive tech.
 - **Internal Padding:** 18px top (clearing the cover bullet), 15px sides, 13px bottom; 6px internal gap.
 - **Full-text match:** when a search matches page text, the excerpt is replaced by a three-line snippet led by a small "In page" label (Micro type, ink-3 on the hover tone, 4px radius); matched words in the snippet and title get an brand-soft highlight with a 2px orange underline.
 - **Selected:** 2px orange ring plus Lift; the corner checkbox fills orange.
@@ -552,8 +553,9 @@ The header of the work area: a 46px bullet, the station name in Display, a count
 
 ### Inputs / Fields
 - **Style:** 36px, surface fill, strong-hairline border, 6px radius; hover darkens the border to ink-3.
-- **Focus:** orange border plus a 3px brand-soft halo; caret is orange.
+- **Focus:** orange border plus a 3px brand-soft halo, and no second outline outside them; caret is orange.
 - **Error:** the field turns its border danger (aria-invalid) and an inline message appears beneath in Meta size and danger colour, announced as an alert and linked by aria-describedby. The message slot takes no space while empty.
+- **Card-size slider:** a 4px stretch of track, orange up to the handle and strong hairline after it; the handle is a 16px station (surface centre, 4px orange ring).
 - **Search:** 38px pill on surface-2 with a leading search icon and a `/` key hint; turns surface on focus.
 - **Line picker:** a field-shaped button showing the chosen line's bullet and name.
 
@@ -582,7 +584,7 @@ A compact band header: line bullet (34px), a status sentence ("Saved to" with a 
 - **Line picker as a checklist:** every row has an 18px tick box (ink fill and a surface check when ticked); tick every line the link belongs on. The first ticked is its main line, marked **Main** when there are several; the rest are its extra stops (`alsoOn`, up to eight). Unsorted clears them all, and Line/Branch makes a branch and ticks it. The list stays open, with a sticky footer giving the count ("On 2 lines") and **Done**; the band shows the main line and a "+N" pill, with the other lines in its tooltip.
 
 ### Network map
-The fifth view draws the listed links as a transit map. The left column is the sidebar's tree: 24px line bullets (letters on the line colour), branches joined to their parent by a 4px stem in the parent's colour that elbows into the child. Each line runs right as a 7px track in its colour; its links are 8px stations (surface fill, 4px ring in the line colour) labelled at -30° in 12.5px ink-2, cut at 22 characters. A link that stops on more than one line is an interchange: a 9px station with an ink ring, drawn on every line it serves. Up to 14 stations per line, then "+N more" to the line. The map scrolls sideways inside its own frame.
+The fifth view draws the listed links as a transit map. The left column is the sidebar's tree: 24px line bullets (each with its line's own face: icon, logo, emoji or letters), branches joined to their parent by a 4px stem in the parent's colour that elbows into the child. Each line runs right as a 7px track in its colour; its links are 8px stations (surface fill, 4px ring in the line colour) labelled at -30° in 12.5px ink-2, cut at 22 characters. A link that stops on more than one line is an interchange: a 9px station with an ink ring, drawn on every line it serves. Up to 14 stations per line, then "+N more" to the line. The map scrolls sideways inside its own frame.
 
 - **Interchanges as transfers:** a link shown on several lines stands in one column on all of them, joined by a transfer bar (a 5.5px paper stroke inside a 12px ink one, round-capped) drawn over the tracks and under the stations. Columns are assigned in list order: each line keeps its own order, a shared link takes the first column free on every line from its first to its last (so the bar never crosses another station), and plain links take the next free column on their own line, leaving a gap of track where a line waits for an interchange. An interchange is named once, at its top station.
 - **Station labels** start with the site's icon (13px: the browser's favicon, or its first letter on a 13px tile), then the name (up to 26 characters) in 12.5px ink-2 with a 4px paper halo. Labels alternate by column, above and below the line, so same-side neighbours sit two columns apart, and all of them slope the same way (up to the right at 30°): above the line a name starts at its station, below it a name ends at its station (right-aligned), with the icon always next to the station. Parallel names never cross where one line's lower names meet the next line's upper ones. A lower name near the name column is shortened so it doesn't run under it. Lines are 124px apart, with 112px above the first.
@@ -656,7 +658,7 @@ The homepage and privacy page are a Persuade surface in the same world, not a se
 - **Do** assign new line colours least-used first, then by greatest hue distance from colours in use.
 - **Do** mark the current stop with the band-active fill plus a ring around its bullet.
 - **Do** set every place name in bold, narrowed Archivo (80–87.5% width) and every number in tabular figures.
-- **Do** keep covers at one locked ratio (16:10) everywhere except the moodboard.
+- **Do** keep covers at one locked ratio (16:10) everywhere except the moodboard and list rows taller than it.
 - **Do** edit in the right-hand drawer sheet, treated as a modal dialog (app inert, focus returned to the card on close).
 - **Do** take every colour from a token, in CSS and JS; favourites read `--fav`, status on the band reads the band-* tokens.
 - **Do** keep radii on the scale: 2, 4, 6, 8, 10px, pill, circle.
