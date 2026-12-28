@@ -156,28 +156,25 @@ typography:
     fontWeight: 800
   site-hero:
     fontFamily: "Archivo, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 6.2vw, 5.75rem)"
-    fontWeight: 780
-    lineHeight: 0.96
-    letterSpacing: "-0.03em"
-    fontVariation: "'wdth' 80"
-  site-terminus:
-    fontFamily: "Archivo, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
-    fontSize: "clamp(2.5rem, 5vw, 4.25rem)"
-    fontWeight: 780
+    fontSize: "clamp(2.875rem, 7vw, 6.25rem)"
+    fontWeight: 640
     lineHeight: 0.98
-    letterSpacing: "-0.03em"
-    fontVariation: "'wdth' 80"
-  site-stop:
+    letterSpacing: "-0.045em"
+  site-title:
     fontFamily: "Archivo, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 3.6vw, 3rem)"
-    fontWeight: 770
-    lineHeight: 1.02
-    letterSpacing: "-0.025em"
-    fontVariation: "'wdth' 82"
+    fontSize: "clamp(2.375rem, 4.9vw, 4.375rem)"
+    fontWeight: 640
+    lineHeight: 1
+    letterSpacing: "-0.042em"
+  site-answer:
+    fontFamily: "Archivo, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(1.5rem, 2.4vw, 2.125rem)"
+    fontWeight: 720
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
   site-wordmark:
     fontFamily: "Archivo, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "1.375rem"
     fontWeight: 760
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 87.5"
@@ -186,21 +183,11 @@ typography:
     fontSize: "1.25rem"
     fontWeight: 400
     lineHeight: 1.5
-  site-lede-stop:
+  site-body:
     fontFamily: "Archivo, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 400
-    lineHeight: 1.55
-  site-body:
-    fontFamily: "Archivo, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.55
-  site-card-title:
-    fontFamily: "Archivo, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
-    fontSize: "0.96875rem"
-    fontWeight: 650
-    lineHeight: 1.32
+    lineHeight: 1.5
 rounded:
   stem: "2px"
   xs: "4px"
@@ -630,17 +617,17 @@ All motion has a fade for reduced motion.
 - `--band-brand` (#ff8a5c) is Linemark orange lifted for text on the band (toast actions): 4.7:1 or better on every band tone.
 
 ### Public site (docs/)
-The homepage and privacy page are a Persuade surface in the same world, not a second system: same tokens, Archivo, bullets, hairlines and shadows, with a larger type scale for reading at a distance. These sizes apply to docs/ only; the app keeps the ramp above.
-- **Type:** the `site-` steps in the frontmatter, for docs/ only. Hero h1 in site-hero (`clamp(3rem, 6.2vw, 5.75rem)` at 780, 80% width, 0.96 leading, -0.03em); stop h2 in site-stop (`clamp(2rem, 3.6vw, 3rem)` at 770, 82% width); terminus h2 in site-terminus (`clamp(2.5rem, 5vw, 4.25rem)` at 780, 80% width); ledes in site-lede (1.25rem, hero) and site-lede-stop (1.1875rem, stops) in ink-2, 48–58ch; body in site-body (1rem at 1.55); the band wordmark in site-wordmark (1.5rem, 1.25rem under 880px); sample-card titles in site-card-title (0.96875rem at 650). Smaller text on the site (paths, chips, meta, captions) takes app ramp steps. Bullet letters and emoji (0.5rem and 0.5625rem in the 16px meta bullet) scale with the bullet, as in the app, and are exempt from the ramp.
-- **Hover pictures:** in Save and Find, pointing at a row shows that row's picture in the figure beside the list (a 0.24s fade; instant under reduced motion), with its own caption; the row takes the hover fill, widened 12px each side by box-shadow so the text doesn't move. Wide screens with a mouse only (over 1180px, `hover: hover`); phones and touch keep the default picture. The figure is sticky beside the list. Pictures live in docs/images/home/ as 2x WebP, in the frame of the section's default picture (Save 380x390 light, the popup's; Find 665x500 dark, the search screenshot's), made by `node tools/home-shots.mjs` from the store demo library; the keyboard, right-click menu and address bar are drawings (tools/home-shots/illus.html) that use the extension's own wording, and Chrome's own menu and address-bar colours.
-- **Route:** the band carries the page's stops on a 5px orange trunk. Each stop is an interchange: a 24px band-black dot with a 5px border in that section's line colour (Save teal, Find cobalt, Private green; Try it and Install orange). Branch stops (Keep links healthy off Find, Your Google account off Private) sit 22px in, joined by a rounded L stem in the parent's colour, as sub-lines are in the app; their row fill starts right of the trunk so it never covers it. The current stop is marked by a solid disc in its line colour, ringed band-ink, that rides to it as you scroll.
-- **The route draws itself:** the trunk is laid in band-rule grey and fills orange behind the current-stop disc as you read; stops ahead keep their rings dimmed (38% of their colour) and branch stems dim until reached. Stop rules draw across as each stop scrolls in, and on phones the trunk and stems draw down (CSS scroll timelines; fully drawn where unsupported or under reduced motion).
-- **The scene:** on screens 1180px and wider, the station sign's right half carries a small 3D network in raw WebGL (hero.js, no libraries): the six line colours as raised tracks, white stations with a signage-black rim, two branches, trains easing between termini, a faint dot grid, and a slow drifting camera that leans toward the pointer. It fades in from the left, pauses off screen and in background tabs, and is a still picture under reduced motion.
-- **Sample library (Try it):** the extension's own layout in miniature, on sample data and working. The signage band holds All bookmarks, Unsorted and Favorites, then the line tree (20px bullets mixing letters, Lucide icons and emoji; a collapse chevron on any line with branches; branches on a 3px stem in the parent's colour with an elbow into each child, down to a branch of a branch: Travel › Trains › Sleepers), then the tag pills (orange when chosen). Beside it, the station sign (46px bullet, the parent path on a branch, the name in Display with its count, the search, and a 4px stripe in the line's colour), the Cards / List switch with the Try chips, a Branches row of chips on a parent line, and cards built as the extension builds them: a placeholder cover in the line's colour with its favicon tile and host, the line bullet on the cover's edge, title, description, tags, and host · date with a star on favorites. Above 880px the library keeps one size, 946px, or the window's height less 48px on a shorter window (never under 560px); the band and the cards scroll inside it. Under 880px the band becomes one scrolling row of stops, without stems or tags. On touch screens the chevrons carry a 44px tap area and the view buttons are 44px wide.
-- **Stop headings:** a station sign: a 30px ring (6px border in the line colour), the h2, and a 4px rule in the line colour under the head. Branch stops show the parent path above the name (12px parent bullet, its name as a link, a chevron), the app's path pattern; top-level stops show nothing above the name. Under 880px the band collapses to a top bar; the orange trunk runs down the left edge through every stop, and each branch leaves its parent on a 5px stem in the parent's colour, elbowing into its indented ring.
-- **Touch:** on coarse pointers and under 880px every control is at least 44px tall (line buttons, suggestion chips, card titles, path links, footer links).
-- **Permission panel:** the Google-scope panel is a band-black block (10px radius, 24/26px padding) with a full-width 5px orange stripe along its bottom edge; the terminus uses the same band block with a 10px line-colour stripe.
-- **Buttons:** 46px pills (700 weight); primary orange with signage-black ink, secondary surface with a strong hairline.
+The homepage tells one story: a grey tangle of saved pages goes into Linemark and comes out as five coloured lines. The page opens on "You saved it somewhere." and closes on "Now you know where it is.", with the same lines running straight. It shares the app's typeface, line colours, bullets and stations, on a plainer ground and at a larger size. These values apply to docs/ only.
+- **Colour:** paper white (`#0f1012` in dark) with one grey step (`#f0f1f2`, dark `#1a1b1f`) behind the sample library. Colour belongs to the lines; the grey tangle, black type and black buttons leave it to them. Signal orange appears only as focus ring, search highlight and the hover of the main button. Every value is a custom property with a light and a dark set, following the visitor's system; line colours are the same in both.
+- **Type:** the `site-` steps in the frontmatter, Archivo at normal width: site-hero for the first and last headings, site-title for section headings, site-answer for the four answers, site-lede and site-body for text, which is never under 1rem except the permission's address (0.9375rem). The wordmark alone keeps the app's 87.5% width. Headings are sentences, with a full stop.
+- **Drawings:** inline SVG, coloured by CSS classes so that one drawing serves both themes. Tracks are a flat line colour, bends 45°; stations are a circle in ink filled with the ground. Tracks run past the drawing to the window's edge (html and body clip the overflow). The hero and How it works each have a second drawing for phones (760px and under) with fewer, larger labels; from 761 to 1180px the hero keeps a fixed 1180px width, so its labels never drop under 13px.
+- **Motion:** the five lines come out of the mark once, when the page opens (1.6s). Nothing else moves, the drawing is complete without it, and reduced motion skips it.
+- **The pairs:** an everyday annoyance in ink-3 on the left, what Linemark does about it on the right behind a ring in a line colour, hairlines between.
+- **Sample library:** the 22 links are plain HTML in the page, so they can be read without scripts; a short script adds the search field, the line buttons and the count, and filters the list as the extension does (every word has to match; a line includes its branches). Results sit on a track in their line's colour, the matched passage marked. On phones the line buttons slide in one row.
+- **Pictures:** real captures in docs/images/home/, light and dark, each a stop on a 20px track that runs off the page. Made by `node tools/home-shots.mjs`.
+- **Private and Google account:** one band-black block (dark: the grey step). The permission's wording, its address, what is stored, how to stop and the Limited Use statement are read by Google's review; the amber panel holds the permission. Keep them in step with PRIVACY.md.
+- **Buttons and touch:** 52px pills in ink, first filled and second outlined; every control is at least 44px tall. No icons, no eyebrows, no cards.
+- **Privacy page:** the same ground, wordmark and heading size over a 760px column; the summary in the grey step.
 
 ### Named Rules
 **The Conditional Stop Rule.** A system stop that reports a problem (Broken links) appears only while the problem exists. An empty problem stop is noise.

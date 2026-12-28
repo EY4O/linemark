@@ -10,927 +10,501 @@
 <meta property="og:image" content="https://linemark.eternalpose.io/images/og.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="images/icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
 <style>
   @font-face { font-family: 'Archivo'; src: url('fonts/archivo-wdth.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
   :root {
-    color-scheme: light;
-    --ink: #16171a; --ink-2: #474a51; --ink-3: #686b73;
-    --ground: #f2f2ef; --surface: #ffffff; --surface-2: #f7f7f5; --hover: #efefeb; --rule: #e3e3df; --rule-strong: #cdcdc7;
-    --band: #16171a; --band-ink: #f4f3ef; --band-ink-2: #a8aab0; --band-rule: #2b2d32; --band-hover: #222429; --band-active: #2e3037;
-    --brand: #ff5a1f; --brand-hover: #ff6f3a; --brand-ink: #16171a; --brand-text: #c23c0b; --brand-soft: rgba(255, 90, 31, 0.13);
-    --danger: #c4282f; --danger-soft: rgba(196, 40, 47, 0.1); --warn-ink: #8a5a00; --warn-soft: rgba(240, 168, 0, 0.17);
-    --tile: rgba(255, 255, 255, 0.94); --band-selection: rgba(255, 90, 31, 0.4); --on-color-rule: rgba(0, 0, 0, 0.12);
-    --cobalt: #2f5bd8; --magenta: #c2255c; --teal: #0b7a75; --amber: #f0a800; --violet: #7048e8; --green: #2f9e44; --slate: #5c6773; --clay: #9a5b36; --olive: #7d8a12; --rose: #e0607e; --signal: #d92a3a; --sky: #1c8fd6; --fav: #f0a800; --on-line: #ffffff;
-    --shadow-1: 0 1px 2px rgba(22, 23, 26, 0.06);
-    --shadow-2: 0 8px 18px -6px rgba(22, 23, 26, 0.16), 0 2px 4px rgba(22, 23, 26, 0.06);
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    --font: 'Archivo', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    color-scheme: light dark;
+    /* paper, ink and the signage-black block */
+    --ground: #ffffff; --surface: #f0f1f2; --field: #ffffff; --ink: #16171a; --ink-2: #45484f; --ink-3: #656a73; --rule: #d9dbdf;
+    --band: #16171a; --band-ink: #ffffff; --band-ink-2: #c9cbd0; --band-rule: #45484f;
+    --mark: #ffd9c9; --brand: #ff5a1f; --shadow: 0 0 0 1px var(--rule), 0 28px 60px -24px rgba(22, 23, 26, 0.45);
+    /* the lines, the same in both themes, and what is written on them */
+    --cobalt: #2f5bd8; --magenta: #c2255c; --teal: #0b7a75; --amber: #f0a800; --green: #2f9e44; --slate: #5c6773; --clay: #9a5b36; --rose: #e0607e; --signal: #d92a3a; --olive: #7d8a12; --violet: #7048e8;
+    --on-line: #16171a;
+    /* the tangle: loose pages and five greys of thread */
+    --t0: #a9adb4; --t1: #c3c6cb; --t2: #8d929b; --t3: #b5b8be; --t4: #9ba0a8; --page: #ffffff; --page-edge: #8d929b; --page-text: #c3c6cb;
+    --edge: clamp(20px, 5vw, 72px); --gap: clamp(64px, 8vw, 120px); --ease: cubic-bezier(.2, .8, .2, 1);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      color-scheme: dark;
-      --ink: #ecebe7; --ink-2: #c0c2c7; --ink-3: #9a9da5;
-      --ground: #0f1012; --surface: #18191c; --surface-2: #1d1f23; --hover: #24262b; --rule: #2a2c31; --rule-strong: #3b3e45;
-      --band: #08090a; --band-rule: #1e2024; --band-hover: #16171a; --band-active: #1f2125;
-      --brand-text: #ff7d4a; --brand-soft: rgba(255, 90, 31, 0.18);
-      --danger: #ff6b6b; --danger-soft: rgba(255, 107, 107, 0.12); --warn-ink: #f5c34d; --warn-soft: rgba(240, 168, 0, 0.14);
-      --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-      --shadow-2: 0 10px 22px -8px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3);
+      --ground: #0f1012; --surface: #1a1b1f; --field: #0f1012; --ink: #f0efeb; --ink-2: #c0c2c7; --ink-3: #9a9da5; --rule: #33353b;
+      --band: #1a1b1f; --band-ink: #f0efeb; --band-ink-2: #c0c2c7; --band-rule: #3d4047;
+      --mark: rgba(255, 90, 31, 0.36); --shadow: 0 0 0 1px #3d4047, 0 28px 60px -24px #000;
+      --t0: #6b6f78; --t1: #4c4f57; --t2: #81858e; --t3: #5a5e66; --t4: #747982; --page: #1f2125; --page-edge: #81858e; --page-text: #555962;
     }
   }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-  ::selection { background: var(--brand-soft); }
-  * { scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
-  a { color: inherit; }
-  :focus { outline: none; }
-  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
-  input { font: inherit; color: inherit; caret-color: var(--brand); }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  img { display: block; max-width: 100%; height: auto; }
-  h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; }
-  .tnum { font-variant-numeric: tabular-nums; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .skip { position: absolute; left: 12px; top: -60px; background: var(--brand); color: var(--brand-ink); padding: 10px 16px; border-radius: 999px; font-weight: 700; z-index: 20; text-decoration: none; }
+  *, ::before, ::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; overflow-x: clip; background: var(--ground); color: var(--ink); font-family: 'Archivo', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; font-size: 1.1875rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(255, 90, 31, 0.28); }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  p, dd { text-wrap: pretty; }
+  button, input { font: inherit; color: inherit; }
+  img, svg { display: block; }
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 2; padding: 12px 18px; border-radius: 6px; background: var(--ink); color: var(--ground); font-weight: 700; }
   .skip:focus { top: 12px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  /* Bullets: the line's colour disc carrying letters, an icon or an emoji */
-  .b { display: inline-grid; place-items: center; flex: none; border-radius: 50%; font-weight: 800; font-stretch: 87.5%; line-height: 1; box-shadow: inset 0 0 0 1px var(--on-color-rule); }
-  .b svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .b .emo { font-size: 0.62em; }
-  .ln .b .emo { font-size: 0.75rem; }
-  .here-id > .b .emo { font-size: 1.5rem; }
-  .on-line .emo, .fchip .b .emo { font-size: 0.75rem; }
+  /* every section: page margins, and a measure that stops growing at 1296px while the lines run on to the edges */
+  .in { max-width: calc(1296px + 2 * var(--edge)); margin: 0 auto; padding: 0 var(--edge); }
+  .pair { display: flex; flex-wrap: wrap; gap: 24px 72px; align-items: flex-end; justify-content: space-between; }
+  .pair > :first-child { flex: 1 1 520px; }
+  .pair > :last-child { flex: 0 1 430px; }
+  .big, .title { font-weight: 640; text-wrap: balance; }
+  .big { font-size: clamp(2.875rem, 7vw, 6.25rem); line-height: 0.98; letter-spacing: -0.045em; }
+  .title { font-size: clamp(2.375rem, 4.9vw, 4.375rem); line-height: 1; letter-spacing: -0.042em; }
+  .lede { color: var(--ink-2); }
+  .narrow { display: none; }
 
-  .btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; transition: background-color .15s, border-color .15s; }
-  .btn-p { background: var(--brand); color: var(--brand-ink); }
-  .btn-p:hover { background: var(--brand-hover); }
-  .btn-s { background: var(--surface); border: 1px solid var(--rule-strong); color: var(--ink); }
-  .btn-s:hover { background: var(--hover); }
-  .btn .plus { width: 22px; height: 22px; border-radius: 50%; background: var(--brand-ink); color: var(--brand); display: grid; place-items: center; margin-left: -8px; }
-  .btn .plus svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 3; stroke-linecap: round; fill: none; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding-top: 24px; }
+  .wordmark { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font-size: 1.375rem; font-weight: 760; font-stretch: 87.5%; letter-spacing: -0.02em; text-decoration: none; }
+  .top nav { display: flex; gap: 28px; font-size: 1rem; font-weight: 600; }
+  .top nav a { padding: 10px 0; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 21px; border: 2px solid var(--ink); border-radius: 26px; background: none; font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; }
+  .btn.first, .btn:hover { background: var(--ink); color: var(--ground); }
+  .btn.first:hover { background: var(--brand); border-color: var(--brand); color: var(--on-line); }
 
-  /* The shell: the signage band and the platform */
-  .shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
-  .band { position: sticky; top: 0; height: 100vh; background: var(--band); color: var(--band-ink); display: flex; flex-direction: column; padding: 28px 24px 24px; overflow-y: auto; }
-  .band ::selection { background: var(--band-selection); }
-  .wordmark { display: flex; align-items: center; gap: 11px; font-size: 1.5rem; font-weight: 760; font-stretch: 87.5%; letter-spacing: -0.02em; text-decoration: none; color: var(--band-ink); width: max-content; }
-  .wordmark .b { width: 32px; height: 32px; background: var(--brand); color: var(--brand-ink); font-size: 1.0625rem; box-shadow: none; }
-  .route { list-style: none; padding: 0; margin: 40px 0 0; position: relative; }
-  /* The trunk is Linemark orange; each stop is an interchange in its own line colour, and branches hang off a stem in their parent's colour, as sub-lines do in the app. */
-  .route::before { content: ''; position: absolute; left: 14px; top: 24px; bottom: 24px; width: 5px; border-radius: 2px; background: var(--brand); z-index: 1; }
-  /* The route draws itself: once the page script runs, the trunk is laid dim and fills in orange behind the train as you read,
-     and the stops still ahead wait with their rings dimmed. Without the script, the whole route is simply drawn. */
-  .route.live::before { background: var(--band-rule); }
-  .route.live::after { content: ''; position: absolute; left: 14px; top: 24px; width: 5px; height: var(--fill, 0px); border-radius: 2px; background: var(--brand); z-index: 1; transition: height .55s var(--ease); }
-  .route.live a:not(.passed) .dot { border-color: color-mix(in srgb, var(--l, var(--brand)) 38%, var(--band)); }
-  .route.live .branch::before { transition: opacity .4s; }
-  .route.live li:not(.reached) > .branch::before { opacity: .38; }
-  .route .dot { transition: border-color .4s; }
-  .route a { position: relative; display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 10px 0 4px; border-radius: 6px; text-decoration: none; font-weight: 650; font-stretch: 87.5%; color: var(--band-ink); transition: background-color .2s; }
-  .route a:hover { background: var(--band-hover); }
-  .route a[aria-current] { background: var(--band-active); }
-  .route .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--band); border: 5px solid var(--l, var(--brand)); flex: none; position: relative; z-index: 2; }
-  .branch { list-style: none; padding: 0; margin: 0 0 0 22px; position: relative; }
-  .branch::before { content: ''; position: absolute; left: 0; top: -16px; width: 22px; height: 42px; border-left: 5px solid var(--stem); border-bottom: 5px solid var(--stem); border-bottom-left-radius: 12px; z-index: 1; }
-  .branch a { padding-left: 18px; font-weight: 620; }
-  .route .train { position: absolute; left: 4px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--tl, var(--brand)); box-shadow: 0 0 0 3px var(--band), 0 0 0 5px var(--band-ink); z-index: 3; pointer-events: none; transform: translate(var(--x, 0px), var(--y, 0px)); transition: transform .55s var(--ease), background-color .55s var(--ease); }
-  .route small { margin-left: auto; color: var(--band-ink-2); font-weight: 500; font-size: 0.8125rem; font-stretch: 100%; }
-  .band-foot { margin-top: auto; padding-top: 28px; }
-  .band-foot .btn { width: 100%; justify-content: flex-start; padding-left: 20px; }
-  .band-foot p { color: var(--band-ink-2); font-size: 0.8125rem; line-height: 1.5; margin-top: 12px; }
-  /* the other store, quietly under the band's button */
-  .band-foot .alt-store { display: inline-block; margin-top: 10px; padding: 4px 0; color: var(--band-ink); font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--band-rule); text-underline-offset: 3px; }
-  .band-foot .alt-store:hover { text-decoration-color: currentColor; }
-
-  main { padding: 32px 40px 0; min-width: 0; }
-  .col { max-width: 1120px; margin: 0 auto; }
-
-  /* Station sign */
-  .sign { position: relative; background: var(--surface); border-radius: 10px; padding: 44px 48px 46px; box-shadow: var(--shadow-1); overflow: hidden; }
-  .sign h1 { font-size: clamp(3rem, 6.2vw, 5.75rem); line-height: 0.96; font-weight: 780; font-stretch: 80%; letter-spacing: -0.03em; text-wrap: balance; }
-  .sign .lede { font-size: 1.25rem; line-height: 1.5; color: var(--ink-2); max-width: 48ch; margin-top: 18px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; align-items: center; }
-  /* The scene: a small 3D network running beside the sign on wide screens (hero.js); the text keeps the left side. */
-  .scene { display: none; }
-  @media (min-width: 1180px) {
-    .sign.has-scene { min-height: 470px; }
-    .sign.has-scene .scene { display: block; position: absolute; right: 0; top: 0; width: 52%; height: calc(100% - 8px); -webkit-mask-image: linear-gradient(to right, transparent, #000 30%); mask-image: linear-gradient(to right, transparent, #000 30%); }
-    .sign.has-scene > h1, .sign.has-scene > .lede, .sign.has-scene > .actions { position: relative; z-index: 1; max-width: 54%; }
+  /* ---------- the drawings: tracks in their line's colour, stations in ink on paper ---------- */
+  svg { font-family: inherit; overflow: visible; }
+  .tracks path { fill: none; stroke: var(--c); stroke-width: 13; stroke-linejoin: round; }
+  .stops circle, .net .big { fill: var(--ground); stroke: var(--ink); stroke-width: 4.5; }
+  .labels text { fill: var(--ink); font-size: 16px; font-weight: 600; }
+  .untangle { width: 100%; max-width: 1680px; height: auto; margin: 12px auto 0; }
+  .threads path { fill: none; stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+  .threads .gap { stroke: var(--ground); stroke-width: 9; }
+  .t0 { stroke: var(--t0); } .t1 { stroke: var(--t1); } .t2 { stroke: var(--t2); } .t3 { stroke: var(--t3); } .t4 { stroke: var(--t4); }
+  #loose rect { fill: var(--page); stroke: var(--page-edge); stroke-width: 2; }
+  #loose path { fill: none; stroke: var(--page-text); stroke-width: 4; }
+  .net { width: 100%; height: auto; }
+  .net .tracks path { stroke-width: 18; }
+  .net .stops circle { stroke-width: 6; }
+  .net .big { stroke-width: 11; }
+  .net .labels text { font-size: 22px; font-weight: 700; }
+  .bar { fill: none; stroke: var(--ink); stroke-linecap: round; } .bar.in { stroke: var(--ground); }
+  .bullet text { fill: var(--on-line); font-weight: 800; text-anchor: middle; }
+  .calm { width: 100%; height: auto; }
+  /* the lines come out of the mark once, when the page opens; the drawing is whole without it */
+  @media (prefers-reduced-motion: no-preference) {
+    .untangle .tracks path { animation: come-out 1.6s var(--ease); }
+    @keyframes come-out { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
   }
-  /* where the sign is narrowest, the scene fades in later and the lede steps in, so tracks never run up to the text */
-  @media (min-width: 1180px) and (max-width: 1299px) {
-    .sign.has-scene .scene { -webkit-mask-image: linear-gradient(to right, transparent 14%, #000 50%); mask-image: linear-gradient(to right, transparent 14%, #000 50%); }
-    .sign.has-scene > .lede { max-width: 50%; }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: clamp(32px, 4vw, 56px); }
+  .hero .lede { font-size: 1.25rem; }
+
+  /* ---------- the annoyance, and what Linemark does about it ---------- */
+  .why { padding-top: clamp(24px, 4vw, 56px); padding-bottom: var(--gap); }
+  .why li { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px 72px; align-items: center; padding: 34px 0; border-top: 1px solid var(--rule); }
+  .why ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+  .why .before { color: var(--ink-3); font-size: clamp(1.375rem, 2.2vw, 1.875rem); line-height: 1.3; }
+  .why .after { position: relative; padding-left: 48px; }
+  .why .after::before { content: ''; position: absolute; left: 0; top: 4px; width: 30px; height: 30px; border: 7px solid var(--c); border-radius: 50%; }
+  .why h2 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 720; line-height: 1.15; letter-spacing: -0.02em; }
+  .why .after p { margin-top: 8px; max-width: 46ch; color: var(--ink-2); }
+
+  /* ---------- try it: a sample library to search ---------- */
+  .try { padding: clamp(56px, 7vw, 104px) 0; background: var(--surface); }
+  .search { position: relative; margin-top: 40px; }
+  .search svg { position: absolute; left: 28px; top: 50%; margin-top: -15px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; pointer-events: none; }
+  .search input { display: block; width: 100%; height: 84px; padding: 0 28px 0 76px; border: 3px solid var(--ink); border-radius: 42px; background: var(--field); font-size: clamp(1.375rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: -0.02em; -webkit-appearance: none; appearance: none; }
+  .search input::placeholder { color: var(--ink-3); opacity: 1; }
+  .search input::-webkit-search-cancel-button { width: 24px; height: 24px; cursor: pointer; }
+  .hints { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 10px; color: var(--ink-2); font-size: 1.0625rem; }
+  .hints button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 32px; }
+  .chips button { flex: none; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px; background: var(--field); font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .chips button::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--c); }
+  .chips button[data-line='']::before { background: none; border: 3px solid currentColor; }
+  .chips button:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+  .chips button[aria-pressed=true] { background: var(--ink); color: var(--ground); }
+  .chips span { color: var(--ink-3); font-weight: 500; }
+  .chips [aria-pressed=true] span { color: inherit; }
+  .count { font-size: 1.0625rem; font-weight: 600; }
+  .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .results li { position: relative; padding: 20px 0 20px 48px; }
+  .results li::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 9px; background: var(--c); }
+  .results li::after { content: ''; position: absolute; left: 0; top: 20px; width: 29px; height: 29px; border: 5px solid var(--ink); border-radius: 50%; background: var(--surface); }
+  .results h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
+  .results h3 a { text-decoration-color: transparent; } .results h3 a:hover { text-decoration-color: currentColor; }
+  .results .on { margin: 2px 0 6px; color: var(--ink-3); font-size: 1rem; }
+  .results p { color: var(--ink-2); font-size: 1.0625rem; }
+  mark { background: var(--mark); color: var(--ink); font-weight: 700; }
+  #more { margin-top: 26px; }
+
+  /* ---------- how it works, saving, repairing ---------- */
+  .how { padding-top: var(--gap); padding-bottom: var(--gap); }
+  .how .title { max-width: 14ch; }
+  .how .net.wide { margin: 56px 0 28px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 48px; margin-top: 32px; }
+  .three h3 { font-size: clamp(1.5rem, 2vw, 1.75rem); font-weight: 720; line-height: 1.15; letter-spacing: -0.02em; }
+  .three p { margin-top: 10px; max-width: 36ch; color: var(--ink-2); }
+  .save { display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: center; padding-bottom: var(--gap); }
+  .save > :first-child { flex: 1 1 440px; } .save .shot { flex: 1 1 340px; }
+  .fix { padding-bottom: var(--gap); } .fix .shot { margin-top: 44px; }
+  /* a picture is a stop on its section's line, which runs off the page */
+  .shot { position: relative; min-width: 0; }
+  .shot::before { content: ''; position: absolute; top: calc(50% - 10px); width: 100vw; height: 20px; background: var(--c); }
+  .save .shot::before { left: 50%; } .fix .shot::before { right: 50%; }
+  .shot img { position: relative; width: 100%; height: auto; margin: 0 auto; border-radius: 12px; box-shadow: var(--shadow); }
+  .save .shot img { max-width: 420px; } .fix .shot img { max-width: 1120px; }
+  .list { margin-top: 32px; }
+  .list > div { padding: 16px 0; border-top: 1px solid var(--rule); }
+  .list dt { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  .list dd { margin-top: 2px; color: var(--ink-2); }
+  .also { padding-bottom: var(--gap); }
+  .also .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 48px; }
+
+  /* ---------- private, and the Google account ---------- */
+  .private { padding: var(--gap) 0; background: var(--band); color: var(--band-ink); }
+  .halves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 88px; }
+  .halves + .halves { margin-top: clamp(56px, 6vw, 88px); }
+  .facts > * { padding: 18px 0; border-top: 1px solid var(--band-rule); }
+  .facts h3 { font-size: 1.25rem; font-weight: 700; }
+  .facts p, .private .lede { color: var(--band-ink-2); font-size: 1.125rem; }
+  .facts div p { margin-top: 4px; }
+  .facts strong { color: var(--band-ink); }
+  .facts .note { font-size: 1rem; }
+  .google h2 { margin-bottom: 22px; font-size: clamp(1.75rem, 2.9vw, 2.5rem); font-weight: 660; line-height: 1.08; letter-spacing: -0.03em; }
+  .google .lede { max-width: 46ch; }
+  .ask { max-width: 560px; margin-top: 28px; padding: 28px; border-radius: 12px; background: var(--amber); color: var(--on-line); }
+  .ask p { font-size: 1.0625rem; }
+  .ask .words { font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
+  .ask code { display: block; margin: 14px 0; font: inherit; font-size: 0.9375rem; overflow-wrap: anywhere; }
+
+  /* ---------- the end of the line ---------- */
+  .end { padding-top: var(--gap); }
+  .end .calm { margin-top: clamp(40px, 5vw, 72px); }
+  footer { padding-top: 48px; padding-bottom: 48px; font-size: 1rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 600; }
+  footer nav a { padding: 10px 0; }
+  footer p { margin-top: 14px; max-width: 70ch; color: var(--ink-2); }
+
+  /* tablets: the wide drawing keeps its size, so its labels stay readable; its ends run off both edges */
+  @media (min-width: 761px) and (max-width: 1180px) {
+    .untangle { width: 1180px; max-width: none; margin-left: calc(50% - 590px); }
+    .untangle .far { display: none; }
   }
-  .actions .aside { color: var(--ink-3); font-size: 0.9375rem; margin-left: 6px; }
-  .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; display: flex; overflow: hidden; }
-  .stripe i { flex: 1; }
-  .stripe .sweep { position: absolute; inset: 0; background: var(--sweep, transparent); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
-  .stripe.on .sweep { transform: scaleX(1); }
-  .stripe.arrive i { animation: arrive .9s var(--ease) both; }
-  .stripe.arrive i:nth-child(2) { animation-delay: .08s; } .stripe.arrive i:nth-child(3) { animation-delay: .16s; } .stripe.arrive i:nth-child(4) { animation-delay: .24s; } .stripe.arrive i:nth-child(5) { animation-delay: .32s; }
-  @keyframes arrive { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
-
-  /* The live sample library: the extension's own layout in miniature, on sample data. The signage band holds the
-     system stops, the line tree (branches hang off a stem in their parent's colour) and the tags; beside it, the station
-     sign, the view switch and the cards, built as the extension builds them. */
-  .lib { margin-top: 20px; background: var(--ground); border: 1px solid var(--rule); border-radius: 10px; display: grid; grid-template-columns: 248px minmax(0, 1fr); overflow: hidden; box-shadow: var(--shadow-1); scroll-margin-top: 24px; }
-  .lines { background: var(--band); color: var(--band-ink); padding: 12px 10px 12px; display: flex; flex-direction: column; min-width: 0; }
-  /* On wide screens the library keeps one size, whichever station is open: the band and the cards scroll inside it.
-     On a window shorter than that it takes the window's height less a margin, so all of it stays in view. */
-  @media (min-width: 881px) {
-    .lib { height: clamp(560px, calc(100dvh - 48px), 946px); }
-    .lines { overflow-y: auto; scrollbar-color: var(--band-rule) transparent; }
-    .work { min-height: 0; }
-    .pane { flex: 1; min-height: 0; overflow-y: auto; }
+  @media (max-width: 960px) {
+    .results, .halves { grid-template-columns: minmax(0, 1fr); }
   }
-  .lines .group-label { font-size: 0.71875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--band-ink-2); font-stretch: 87.5%; padding: 18px 10px 6px; }
-  #sys, #lines { display: flex; flex-direction: column; gap: 1px; }
-  .row { position: relative; display: flex; align-items: center; min-height: 36px; border-radius: 6px; transition: background-color .12s; }
-  .row:hover { background: var(--band-hover); }
-  .row:has(.ln[aria-pressed='true']) { background: var(--band-active); }
-  .row:has(.ln:focus-visible) { outline: 2px solid var(--brand); outline-offset: -2px; }
-  .twisty { flex: none; position: relative; z-index: 1; width: 18px; height: 18px; margin: 0 0 0 4px; display: grid; place-items: center; border: 0; border-radius: 4px; background: none; color: var(--band-ink-2); }
-  .twisty svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
-  .twisty[aria-expanded='true'] svg { transform: rotate(90deg); }
-  .twisty:hover { color: var(--band-ink); background: var(--band-active); }
-  span.twisty { visibility: hidden; }
-  .ln { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px 0 6px; border: 0; border-radius: 6px; background: none; color: var(--band-ink); font-size: 0.875rem; font-weight: 560; font-stretch: 87.5%; text-align: left; }
-  .ln::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-  .ln:focus-visible { outline: none; }
-  .ln[aria-pressed='true'] { font-weight: 650; }
-  #sys .ln { padding-left: 10px; }
-  .ln .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ln .n { color: var(--band-ink-2); font-size: 0.78125rem; font-weight: 500; font-stretch: 100%; }
-  .ln .b { width: 20px; height: 20px; font-size: 0.625rem; }
-  .ln[aria-pressed='true'] .b { box-shadow: 0 0 0 2px var(--band-active), 0 0 0 4px var(--c, var(--band-ink)); }
-  .b.ring { background: transparent !important; box-shadow: inset 0 0 0 2px var(--band-ink-2); }
-  .b .fill { fill: currentColor; stroke: none; }
-  /* the tree: a stem in the parent's colour under its expand chevron, and an elbow into each child's bullet */
-  .kids { position: relative; margin-left: 12px; }
-  .kids[hidden] { display: none; }
-  .kids::before { content: ''; position: absolute; left: 0; top: -6px; bottom: 17px; width: 3px; border-radius: 2px; background: var(--stem); opacity: .85; }
-  .kids > .node > .row { margin-left: 7px; }
-  .kids > .node > .row::before { content: ''; position: absolute; left: -7px; top: calc(50% - 1.5px); width: 33px; height: 3px; background: var(--stem); opacity: .85; }
-  .kids > .node > .row:has(button.twisty)::before { width: 11px; } /* a branch with its own branches: the elbow meets its chevron */
-  #tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 8px 0; }
-  .tag-pill { height: 26px; padding: 0 9px; border: 0; border-radius: 999px; background: var(--band-active); color: var(--band-ink); font-size: 0.75rem; font-weight: 650; font-stretch: 87.5%; }
-  .tag-pill:hover { box-shadow: inset 0 0 0 1px var(--band-ink-2); }
-  .tag-pill[aria-pressed='true'] { background: var(--brand); color: var(--brand-ink); }
-  .tag-pill .n { margin-left: 4px; color: var(--band-ink-2); font-weight: 500; }
-  .tag-pill[aria-pressed='true'] .n { color: var(--brand-ink); }
-  .lines .hint { margin-top: auto; padding: 18px 10px 0; color: var(--band-ink-2); font-size: 0.8125rem; line-height: 1.45; }
-
-  .work { min-width: 0; display: flex; flex-direction: column; }
-  /* the station sign: bullet, the parent path on a branch, the name and count, a stripe in the line's colour */
-  .here { --c: var(--brand); position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding: 16px 20px 18px; background: var(--surface); }
-  .here::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--c); transition: background-color .4s var(--ease); }
-  .here-id { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 260px; }
-  .here-id > .b { width: 46px; height: 46px; font-size: 1.0625rem; }
-  .here-text { min-width: 0; }
-  .here-path { display: flex; align-items: center; gap: 4px; min-height: 18px; color: var(--ink-3); font-size: 0.78125rem; white-space: nowrap; overflow: hidden; }
-  .here-path button { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 0; color: inherit; font-size: inherit; font-weight: 600; }
-  .here-path button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .here-path .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-  .here-path svg { width: 12px; height: 12px; fill: none; stroke: var(--ink-3); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
-  .here h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 1.875rem; font-weight: 760; font-stretch: 85%; letter-spacing: -0.02em; line-height: 1.08; }
-  .here h3 .count { font-size: 0.8125rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; color: var(--ink-3); }
-  .here h3 .count b { color: var(--ink); font-weight: 650; }
-  .bar { flex: 1 1 240px; max-width: 340px; display: flex; }
-  .search { position: relative; flex: 1; }
-  .search svg { position: absolute; left: 14px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; stroke: var(--ink-3); fill: none; stroke-width: 2; stroke-linecap: round; }
-  .search input { width: 100%; height: 40px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--surface-2); padding: 0 16px 0 40px; font-size: 0.9375rem; transition: border-color .15s, box-shadow .15s, background-color .15s; }
-  .search input::placeholder { color: var(--ink-3); }
-  .search input:focus { outline: none; border-color: var(--brand); background: var(--surface); box-shadow: 0 0 0 3px var(--brand-soft); }
-  .subbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px 20px; border-bottom: 1px solid var(--rule); }
-  .seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--hover); border: 1px solid var(--rule); }
-  .seg button { width: 34px; min-height: 28px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--ink-3); }
-  .seg button:hover { color: var(--ink); }
-  .seg button[aria-pressed='true'] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1), 0 0 0 1px var(--rule); }
-  .seg svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .tries { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--ink-3); font-size: 0.875rem; }
-  .tries button { height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--surface); font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
-  .tries button:hover { background: var(--hover); }
-  .sample { margin-left: auto; color: var(--ink-3); font-size: 0.8125rem; white-space: nowrap; }
-  .pane { padding: 16px 20px 22px; }
-  .transfers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--ink-3); font-size: 0.8125rem; }
-  .fchip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px 0 5px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 0.8125rem; font-weight: 600; font-stretch: 87.5%; }
-  .fchip:hover { background: var(--hover); }
-  .fchip .b { width: 18px; height: 18px; font-size: 0.5625rem; }
-  .fchip .n { color: var(--ink-3); font-weight: 500; }
-  .elsewhere { margin: 0 0 14px; color: var(--ink-2); font-size: 0.875rem; }
-  .elsewhere button { border: 0; background: none; padding: 0; color: var(--brand-text); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
-
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; }
-  @media (min-width: 1200px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .more { grid-column: 1 / -1; justify-self: center; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--surface); font-weight: 650; font-size: 0.9375rem; }
-  .more:hover { background: var(--hover); }
-  .card { position: relative; container-type: inline-size; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; display: flex; flex-direction: column; box-shadow: var(--shadow-1); transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
-  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--rule-strong); }
-  .cover-wrap { position: relative; }
-  /* a placeholder cover, as the extension draws one: the line's colour, a favicon tile and the host */
-  .cov { aspect-ratio: 16 / 10; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 12px 14px; background: var(--pc); color: var(--pi); }
-  .cov .fav { width: clamp(26px, 15cqi, 40px); height: clamp(26px, 15cqi, 40px); border-radius: 8px; background: var(--tile); color: var(--band); display: grid; place-items: center; font-weight: 800; font-stretch: 85%; font-size: clamp(0.8125rem, 7cqi, 1.125rem); box-shadow: var(--shadow-2); }
-  .cov .host { font-weight: 760; font-stretch: 80%; font-size: clamp(0.875rem, 7.3cqi, 1.75rem); line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
-  .on-line { position: absolute; left: 13px; bottom: 0; transform: translateY(50%); width: 22px; height: 22px; font-size: 0.625rem; box-shadow: 0 0 0 3px var(--surface) !important; }
-  .on-line.ring { background: var(--surface) !important; box-shadow: inset 0 0 0 2px var(--ink-3), 0 0 0 3px var(--surface) !important; }
-  .card-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 13px 13px; flex: 1; min-width: 0; }
-  .card h4 { margin: 0; font-size: 0.90625rem; font-weight: 650; line-height: 1.32; }
-  .card h4 a { text-decoration: none; }
-  .card h4 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-  .card h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .card h4 a:focus-visible { outline: none; }
-  .card:has(h4 a:focus-visible) { outline: 2px solid var(--brand); outline-offset: 3px; }
-  .excerpt { color: var(--ink-2); font-size: 0.8125rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .card .tags { display: flex; flex-wrap: wrap; gap: 2px 8px; color: var(--ink-2); font-size: 0.8125rem; font-weight: 600; }
-  .meta { display: flex; align-items: center; gap: 6px; margin-top: auto; color: var(--ink-3); font-size: 0.8125rem; min-width: 0; }
-  .meta .fv { flex: none; width: 14px; height: 14px; border-radius: 4px; display: grid; place-items: center; background: var(--hover); color: var(--ink-2); font-size: 0.5625rem; font-weight: 800; }
-  .meta .h { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .meta .w { flex: none; white-space: nowrap; }
-  .meta .star { flex: none; margin-left: auto; width: 14px; height: 14px; fill: var(--fav); }
-  .hl { display: none; }
-  .snip { font-size: 0.8125rem; line-height: 1.45; color: var(--ink-2); }
-  .snip .tag { display: inline-block; background: var(--hover); color: var(--ink-3); font-size: 0.6875rem; font-weight: 650; border-radius: 4px; padding: 0 5px; margin-right: 4px; letter-spacing: 0.02em; }
-  /* the List view: one row per link, its bullet beside the title */
-  .cards.list { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
-  .cards.list .card { flex-direction: row; align-items: center; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; transform: none; }
-  .cards.list .card:last-of-type { border-bottom: 0; }
-  .cards.list .card:hover { background: var(--surface-2); }
-  .cards.list .cover-wrap, .cards.list .excerpt, .cards.list .tags { display: none; }
-  .cards.list .card-body { flex-direction: row; align-items: center; gap: 12px; padding: 11px 16px; }
-  .cards.list .hl { display: inline-grid; width: 20px; height: 20px; font-size: 0.625rem; }
-  .cards.list h4 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cards.list .snip { display: none; }
-  .cards.list .meta { margin: 0; flex: none; max-width: 45%; }
-  .cards.list .more { margin: 12px auto; }
-  mark { background: var(--brand-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
-  .empty { grid-column: 1 / -1; padding: 34px 8px; color: var(--ink-2); }
-  .empty strong { display: block; color: var(--ink); font-size: 1.0625rem; margin-bottom: 4px; }
-
-  /* Stops */
-  .stop { padding-top: 104px; scroll-margin-top: 8px; }
-  /* Each stop is a station sign: its ring, its name, and a 4px rule in its line colour.
-     A branch shows its parent's path above the name, as sub-lines do in the app. */
-  .stop-head { padding-bottom: 16px; border-bottom: 4px solid var(--l, var(--brand)); }
-  .stop-name { display: flex; align-items: center; gap: 16px; }
-  .path { display: flex; align-items: center; gap: 6px; margin: 0 0 10px 46px; font-size: 0.875rem; font-weight: 650; font-stretch: 87.5%; color: var(--ink-2); }
-  .path a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; border-radius: 4px; }
-  .path a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .path .pb { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-  .path svg { width: 14px; height: 14px; fill: none; stroke: var(--ink-3); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .stop-head .ring { width: 30px; height: 30px; border-radius: 50%; border: 6px solid var(--l, var(--brand)); background: var(--ground); flex: none; }
-  .stop h2 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 770; font-stretch: 82%; letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
-  .stop .lede { font-size: 1.1875rem; line-height: 1.55; color: var(--ink-2); max-width: 58ch; margin: 18px 0 0 46px; }
-  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; margin-top: 34px; padding-left: 46px; }
-  .split.narrow-fig { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
-  .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  /* beside a long list the figure rides along as you read, rather than ending halfway down */
-  .split:not(.stack) > figure.shot { position: sticky; top: 32px; }
-  .split.stack { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .split.stack .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; border-top: 0; }
-  .split.stack .rows > div { border-top: 1px solid var(--rule-strong); border-bottom: 0; }
-  .rows { border-top: 1px solid var(--rule-strong); }
-  .rows > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .rows dt { font-weight: 720; font-stretch: 87.5%; }
-  .rows dd { color: var(--ink-2); }
-  .keys { white-space: nowrap; } /* a shortcut never breaks across lines */
-  kbd { font: inherit; font-weight: 650; font-size: 0.875rem; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--rule-strong); border-bottom-width: 2px; background: var(--surface); color: var(--ink); white-space: nowrap; }
-  .chip { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; background: var(--hover); color: var(--ink-2); font-size: 0.8125rem; font-weight: 650; margin: 2px 4px 2px 0; }
-  .chip.in-text { margin: 0; } /* inside a sentence the text's own spaces set the gaps, so punctuation sits tight */
-  .nowrap { white-space: nowrap; }
-  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .pill { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px 0 6px; border-radius: 999px; font-size: 0.78125rem; font-weight: 650; font-stretch: 87.5%; }
-  .pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .pill.dead { background: var(--danger-soft); color: var(--danger); }
-  .pill.warn { background: var(--warn-soft); color: var(--warn-ink); }
-  .pill.moved { background: var(--hover); color: var(--ink-2); }
-  figure.shot img { border-radius: 10px; border: 1px solid var(--rule); box-shadow: var(--shadow-2); }
-  figure.shot figcaption { color: var(--ink-3); font-size: 0.875rem; margin-top: 12px; }
-  figure.popup img { max-width: 380px; width: 100%; }
-  /* Pointing at a row shows its picture in the figure beside the list (wide screens with a mouse only). The script
-     adds the pictures as the list comes near, from docs/images/home/ (made by tools/home-shots.mjs). */
-  figure.shot .stage { position: relative; }
-  figure.popup .stage { max-width: 380px; }
-  figure.shot .stage img.alt { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .24s var(--ease); pointer-events: none; }
-  figure.shot .stage img.alt.on { opacity: 1; }
-  .rows.swap.live > div { transition: background-color .15s; }
-  .rows.swap.live > div.on { background: var(--hover); box-shadow: -12px 0 0 var(--hover), 12px 0 0 var(--hover); }
-  @media (prefers-reduced-motion: reduce) { figure.shot .stage img.alt, .rows.swap.live > div { transition: none; } }
-
-  /* Timetable rows for privacy facts */
-  .table { margin: 34px 0 0 46px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
-  .table > div { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding: 18px 26px; border-top: 1px solid var(--rule); }
-  .table > div:first-child { border-top: 0; }
-  .table dt { font-weight: 740; font-stretch: 85%; font-size: 1.125rem; display: flex; align-items: center; gap: 12px; }
-  .table dt .b { width: 22px; height: 22px; background: var(--band); color: var(--band-ink); }
-  .table dd { color: var(--ink-2); max-width: 64ch; }
-  .table dd strong { color: var(--ink); }
-
-  /* Google account */
-  .consent { margin: 34px 0 0 46px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
-  .scope { background: var(--band); color: var(--band-ink); border-radius: 10px; padding: 24px 26px 26px; position: relative; overflow: hidden; }
-  .scope::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--brand); }
-  .scope p.ask { font-size: 1.375rem; line-height: 1.3; font-weight: 700; font-stretch: 87.5%; }
-  .scope p.ask span { color: var(--band-ink-2); font-weight: 500; }
-  .scope code { display: block; margin-top: 14px; font-family: var(--font); font-stretch: 87.5%; font-size: 0.875rem; color: var(--band-ink-2); overflow-wrap: anywhere; }
-  .scope p.only { margin-top: 16px; color: var(--band-ink-2); font-size: 0.9375rem; }
-  .facts { display: grid; gap: 22px; }
-  .facts h3 { font-size: 1.25rem; font-weight: 740; font-stretch: 85%; }
-  .facts p { color: var(--ink-2); margin-top: 4px; max-width: 62ch; }
-  .facts a, .note a, footer a { color: var(--brand-text); text-underline-offset: 3px; }
-  .note { margin: 26px 0 0 46px; padding: 16px 20px; border: 1px solid var(--rule); border-radius: 10px; color: var(--ink-2); font-size: 0.9375rem; max-width: 72ch; }
-
-  /* Terminus */
-  .terminus { margin-top: 104px; background: var(--band); color: var(--band-ink); border-radius: 10px; padding: 56px 56px 60px; position: relative; overflow: hidden; scroll-margin-top: 8px; }
-  .terminus .stripe { height: 10px; }
-  .terminus h2 { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 780; font-stretch: 80%; letter-spacing: -0.03em; line-height: 0.98; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .terminus h2 .b { width: 0.9em; height: 0.9em; background: var(--brand); color: var(--brand-ink); font-size: 1em; box-shadow: none; }
-  .terminus h2 .b span { font-size: 0.55em; }
-  .terminus p { color: var(--band-ink-2); font-size: 1.125rem; max-width: 56ch; margin-top: 18px; }
-  .terminus .btn-s { background: transparent; color: var(--band-ink); border-color: var(--band-rule); }
-  .terminus .btn-s:hover { background: var(--band-hover); }
-
-  footer { margin-top: 48px; padding: 26px 0 40px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--ink-3); font-size: 0.9375rem; }
-  footer .credit { flex-basis: 100%; font-size: 0.8125rem; }
-
-  @media (max-width: 1180px) {
-    .split, .split.narrow-fig, .split.even, .consent { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    figure.popup { max-width: 380px; }
+  @media (max-width: 760px) {
+    .wide { display: none; } .narrow { display: block; }
+    .top nav { gap: 24px; }
+    .untangle { max-width: 460px; margin-top: 32px; }
+    .untangle .tracks path { stroke-width: 9; } .untangle .stops circle { stroke-width: 3.5; } .untangle .labels text { font-size: 14.5px; }
+    .threads path { stroke-width: 3; } .threads .gap { stroke-width: 6; }
+    .three { grid-template-columns: minmax(0, 1fr); }
+    .three .net { max-width: 460px; margin-bottom: 22px; }
+    .net .tracks path { stroke-width: 14; } .net .stops circle { stroke-width: 5; } .net .big { stroke-width: 9; } .net .labels text { font-size: 18px; }
+    .search input { height: 72px; padding-left: 64px; } .search svg { left: 24px; }
+    /* the lines slide sideways in one row, off the page's edge */
+    .chips { flex-wrap: nowrap; overflow-x: auto; margin: 14px calc(-1 * var(--edge)) 24px; padding: 6px var(--edge); scrollbar-width: none; }
+    .ask { padding: 24px; }
   }
-  @media (max-width: 880px) {
-    .shell { display: block; }
-    .band { position: sticky; top: 0; z-index: 10; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 16px; overflow: visible; }
-    .wordmark { min-height: 44px; }
-    .wordmark { font-size: 1.25rem; }
-    .wordmark .b { width: 28px; height: 28px; font-size: 0.9375rem; }
-    .route, .band-foot p, .band-foot .alt-store { display: none; }
-    .band-foot { margin: 0; padding: 0; }
-    .band-foot .btn { width: auto; height: 44px; padding: 0 16px 0 18px; font-size: 0.9375rem; }
-    main { padding: 16px 16px 0; }
-    .sign { padding: 30px 22px 34px; }
-    .sign .lede { font-size: 1.0625rem; }
-    .lib { grid-template-columns: minmax(0, 1fr); }
-    .lines { flex-direction: row; align-items: center; overflow-x: auto; padding: 8px; gap: 4px; }
-    .lines .group-label, .lines .hint, #tags, .twisty { display: none; }
-    #sys, #lines, .node, .kids { display: contents; }
-    .kids::before, .kids > .node > .row::before { display: none; } /* contents boxes still draw their pseudo-elements */
-    .row { flex: none; }
-    .ln { padding: 0 12px 0 8px; }
-    .here { padding: 14px 14px 16px; }
-    .bar { max-width: none; flex-basis: 100%; }
-    .subbar { padding: 8px 14px; }
-    .sample { display: none; }
-    .pane { padding: 14px 14px 18px; }
-    .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .cov .host { font-stretch: 75%; }
-    .stop { padding-top: 72px; }
-    .stop { position: relative; }
-    /* the route on phones: an orange trunk through every stop, and each branch leaving its parent on a stem in the parent's colour */
-    .stop::before { content: ''; position: absolute; left: 11px; width: 5px; background: var(--brand); top: 0; bottom: 0; }
-    #save::before { top: 87px; border-radius: 2px 2px 0 0; }
-    #google::before { bottom: -72px; }
-    .has-branch::after { content: ''; position: absolute; left: 20px; top: 92px; bottom: 0; width: 5px; background: var(--l); }
-    .is-branch .stop-name { position: relative; }
-    .is-branch .stop-name::before { content: ''; position: absolute; left: 20px; bottom: calc(50% - 2.5px); height: 180px; width: 14px; border-left: 5px solid var(--stem); border-bottom: 5px solid var(--stem); border-bottom-left-radius: 12px; }
-    .is-branch .stop-name .ring { position: relative; z-index: 1; }
-    .is-branch .stop-name .ring { margin-left: 30px; }
-    .is-branch .path { margin-left: 76px; }
-    .is-branch .stop-name { gap: 12px; }
-    .stop-head .ring { width: 27px; height: 27px; border-width: 5px; position: relative; z-index: 1; }
-    .stop .lede, .split, .table, .consent, .note { margin-left: 40px; padding-left: 0; }
-    .split.stack .rows { grid-template-columns: minmax(0, 1fr); }
-    .rows > div, .table > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .table > div { padding: 16px 18px; }
-    .terminus { margin-top: 72px; padding: 36px 22px 42px; }
-  }
-  @media (pointer: coarse), (max-width: 880px) {
-    .tries button, .more, .ln, .fchip, .tag-pill, .seg button { min-height: 44px; }
-    .twisty { width: 32px; height: 32px; margin-left: 0; }
-    .twisty::before { content: ''; position: absolute; inset: -6px; } /* a 44px tap area around the 32px chevron */
-    .seg button { min-width: 44px; }
-    .here-path button { min-height: 32px; }
-    .search input { height: 46px; }
-    .path a { min-height: 44px; }
-    .path { margin-bottom: 0; }
-    footer { row-gap: 0; }
-    footer a { display: inline-flex; align-items: center; min-height: 44px; }
-  }
-  /* As each stop arrives, its rule draws across in the line's colour, and on phones the route draws down through it. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .stop-head { position: relative; border-bottom-color: transparent; }
-      .stop-head::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--l, var(--brand)); transform-origin: left; animation: draw-x linear both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
-      @keyframes draw-x { from { transform: scaleX(0); } }
-      @media (max-width: 880px) {
-        .stop::before, .has-branch::after { transform-origin: top; animation: draw-y linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
-        @keyframes draw-y { from { transform: scaleY(0); } }
-      }
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .route.live::after, .route .dot { transition: none; }
-    .route .train { transition: opacity .3s; }
-    .stripe .sweep { transform: none; opacity: 0; transition: opacity .4s; }
-    .stripe.on .sweep { opacity: 1; }
-    .stripe.arrive i { animation: fade .5s both; }
-    .card, .card:hover { transform: none; }
-    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="shell">
-  <aside class="band">
-    <a class="wordmark" href="#top" aria-label="Linemark, back to top"><span class="b" aria-hidden="true">L</span>Linemark</a>
-    <nav aria-label="On this page">
-      <ol class="route" id="route">
-        <li class="train" role="presentation" aria-hidden="true"></li>
-        <li><a href="#try" style="--l: var(--brand)"><span class="dot" aria-hidden="true"></span>Try it<small>live</small></a></li>
-        <li><a href="#save" style="--l: var(--teal)"><span class="dot" aria-hidden="true"></span>Save in one gesture</a></li>
-        <li><a href="#find" style="--l: var(--cobalt)"><span class="dot" aria-hidden="true"></span>Find anything again</a>
-          <ol class="branch" style="--stem: var(--cobalt)">
-            <li><a href="#health" style="--l: var(--magenta)"><span class="dot" aria-hidden="true"></span>Keep links healthy</a></li>
-          </ol>
-        </li>
-        <li><a href="#private" style="--l: var(--green)"><span class="dot" aria-hidden="true"></span>Private by default</a>
-          <ol class="branch" style="--stem: var(--green)">
-            <li><a href="#google" style="--l: var(--amber)"><span class="dot" aria-hidden="true"></span>Your Google account</a></li>
-          </ol>
-        </li>
-        <li><a href="#install" style="--l: var(--brand)"><span class="dot" aria-hidden="true"></span>Install</a></li>
-      </ol>
-    </nav>
-    <div class="band-foot">
-      <a class="btn btn-p" href="https://chromewebstore.google.com/detail/laapaiiaipeoilipnbhpjmjbdkomhjln" rel="noopener"><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Add to Chrome</a>
-      <a class="alt-store" href="https://microsoftedge.microsoft.com/addons/detail/linemark-%E2%80%94-bookmark-manag/dmcbfeidokchcjodabdggmgjcjmebbdg" rel="noopener">Also for Microsoft Edge</a>
-      <p>Free. No account. Nothing leaves your computer unless you turn on sync.</p>
-    </div>
-  </aside>
 
-  <main id="main">
-    <div class="col">
-      <header class="sign" id="top">
-        <h1>Bookmarks on lines.</h1>
-        <p class="lede">Linemark is a bookmark manager for Chrome and Edge. It keeps your bookmarks on colour-coded lines, finds any page by the words inside it, and checks for broken links. All of it lives in your browser.</p>
-        <div class="actions">
-          <a class="btn btn-p" href="https://chromewebstore.google.com/detail/laapaiiaipeoilipnbhpjmjbdkomhjln" rel="noopener">Add to Chrome</a>
-          <a class="btn btn-s" href="https://microsoftedge.microsoft.com/addons/detail/linemark-%E2%80%94-bookmark-manag/dmcbfeidokchcjodabdggmgjcjmebbdg" rel="noopener">Get it for Edge</a>
-          <a class="btn btn-s" href="privacy.html">Privacy policy</a>
-        </div>
-        <canvas class="scene" id="scene" aria-hidden="true"></canvas>
-        <div class="stripe arrive" id="stripe" aria-hidden="true"><i style="background:var(--brand)"></i><i style="background:var(--cobalt)"></i><i style="background:var(--magenta)"></i><i style="background:var(--teal)"></i><i style="background:var(--amber)"></i><span class="sweep"></span></div>
-      </header>
+<header class="in top">
+  <a class="wordmark" href="./" aria-current="page"><img src="images/linemark.svg" width="32" height="32" alt="">Linemark</a>
+  <nav aria-label="Main"><a href="#library">Try it</a><a href="#how">How it works</a><a href="#private">Privacy</a></nav>
+</header>
 
-      <section class="lib" id="try" aria-labelledby="try-h">
-        <h2 class="sr" id="try-h">Try it: a sample library</h2>
-        <div class="lines">
-          <div id="sys" role="group" aria-label="Library"></div>
-          <p class="group-label" id="lines-label">Lines</p>
-          <div id="lines" role="group" aria-labelledby="lines-label"></div>
-          <p class="group-label" id="tags-label">Tags</p>
-          <div id="tags" role="group" aria-labelledby="tags-label"></div>
-          <p class="hint">A sample library to play with. Choose a line or a tag, or search the words inside the pages.</p>
-        </div>
-        <div class="work">
-          <div class="here" id="here">
-            <div class="here-id" id="here-id"></div>
-            <div class="bar">
-              <label class="search"><span class="sr">Search the sample library</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input id="q" type="search" placeholder="Search, #tag, page text" autocomplete="off" spellcheck="false">
-              </label>
-            </div>
-          </div>
-          <div class="subbar">
-            <div class="seg" role="group" aria-label="View">
-              <button type="button" data-view="cards" aria-pressed="true" aria-label="Cards" title="Cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button>
-              <button type="button" data-view="list" aria-pressed="false" aria-label="List" title="List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/></svg></button>
-            </div>
-            <div class="tries">Try <button type="button" data-q="sleeper train">sleeper train</button><button type="button" data-q="#type">#type</button><button type="button" data-q="without a server">without a server</button></div>
-            <span class="sample">Sample library</span>
-          </div>
-          <div class="pane">
-            <p class="sr" id="status" role="status"></p>
-            <div id="above"></div>
-            <div class="cards" id="cards"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="stop" id="save" style="--l: var(--teal)" aria-labelledby="save-h">
-        <div class="stop-head"><div class="stop-name"><span class="ring" aria-hidden="true"></span><h2 id="save-h">Save in one gesture</h2></div></div>
-        <p class="lede">Saving takes one click. Linemark keeps the page's title, description and a cover image, stored on your computer. Filing can wait: new saves go to <strong>Unsorted</strong> until you put them on a line.</p>
-        <div class="split narrow-fig">
-          <dl class="rows swap">
-            <div data-shot="default"><dt>Toolbar button</dt><dd>Saves the page you're on, then lets you pick a line, add tags or a note.</dd></div>
-            <div data-shot="keyboard"><dt>Keyboard</dt><dd><span class="keys"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></span> saves it without touching the mouse.<br><span class="keys"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd></span> opens your library.</dd></div>
-            <div data-shot="rightclick"><dt>Right-click</dt><dd><strong>Save to Linemark</strong> works on any page, and on any link inside one.</dd></div>
-            <div data-shot="branches"><dt>Lines and branches</dt><dd>Type <kbd>Cooking/Baking</kbd> in the line picker to file a link straight onto a new Baking branch under Cooking.</dd></div>
-            <div data-shot="highlights"><dt>Highlights and images</dt><dd>Right-click selected text to keep it as a highlight of the page, or right-click an image to save it, stored on your computer with the page it came from.</dd></div>
-            <div data-shot="lines"><dt>Several lines</dt><dd>A link can stop on several lines at once, like an interchange.</dd></div>
-            <div data-shot="tabs"><dt>Tabs and tab groups</dt><dd>Save a whole window of research in one go, keep its tab groups as lines, or open a line as a tab group in its colour.</dd></div>
-            <div data-shot="suggest"><dt>Suggestions</dt><dd>Where your browser offers built-in AI, Linemark can suggest a line, tags and a summary, worked out on your computer.</dd></div>
-            <div data-shot="import"><dt>Bookmarks you have</dt><dd>Import Chrome bookmarks or Edge favorites in one click. Folders become lines.</dd></div>
-          </dl>
-          <figure class="shot popup" data-swap="save">
-            <div class="stage"><img src="images/popup.png" width="380" height="390" alt="The Linemark popup after saving a page: a cover preview, the page title, fields for tags and a note, and a Done button." loading="lazy"></div>
-            <figcaption>The popup that opens when you save a page.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="stop has-branch" id="find" style="--l: var(--cobalt)" aria-labelledby="find-h">
-        <div class="stop-head"><div class="stop-name"><span class="ring" aria-hidden="true"></span><h2 id="find-h">Find anything again</h2></div></div>
-        <p class="lede">You remember what a page said, not what it was called. Linemark searches the text of the pages you save, and shows you the passage that matched.</p>
-        <div class="split even">
-          <dl class="rows swap">
-            <div data-shot="default"><dt>Full text</dt><dd>Titles, tags, notes and the words on the page itself.</dd></div>
-            <div data-shot="filters"><dt>Filters</dt><dd><span class="chip">#tag</span><span class="chip">site:</span><span class="chip">type:video</span><span class="chip">is:fav</span><span class="chip">is:broken</span></dd></div>
-            <div data-shot="omnibox"><dt>Address bar</dt><dd>Type <kbd>lm</kbd> (lower-case L, M), then <kbd>Space</kbd>, to search Linemark from the address bar.</dd></div>
-            <div data-shot="smart"><dt>Smart lines</dt><dd>Keep a search, like <span class="chip in-text">#tag</span> or <span class="nowrap"><span class="chip in-text">site:</span>,</span> as a line that fills itself.</dd></div>
-            <div data-shot="departures"><dt>Departures</dt><dd>Give a link a day to come back to, and it waits on the Departures board on that day.</dd></div>
-            <div data-shot="views"><dt>Five views</dt><dd>Cards, list, compact headlines, a moodboard, and a network map that draws your library as a transit map, each link a station in the shape of its kind.</dd></div>
-            <div data-shot="yours"><dt>Make it yours</dt><dd>Give each line a site’s logo, like Reddit or GitHub, one of 240 built-in icons or any emoji. Recolour every line after London, Paris, Tokyo, New York, Berlin or Seoul, or give a line a colour of its own.</dd></div>
-            <div data-shot="year"><dt>Your year</dt><dd>Linemark Wrapped shows your year on the lines, month by month, with a picture to share.</dd></div>
-          </dl>
-          <figure class="shot" data-swap="find">
-            <div class="stage"><picture><source media="(max-width: 880px)" srcset="images/home-search-sm.png" width="332" height="365"><img src="images/home-search.png" width="665" height="500" alt="Linemark in its dark theme, searching for the word grid: matching bookmarks show the passage from the page where the word appears." loading="lazy"></picture></div>
-            <figcaption>Searching for "grid" finds pages that mention it, and shows where.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="stop is-branch" id="health" style="--stem: var(--cobalt); --l: var(--magenta)" aria-labelledby="health-h">
-        <div class="stop-head"><p class="path"><a href="#find"><span class="pb" style="background: var(--cobalt)" aria-hidden="true"></span>Find anything again</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></p><div class="stop-name"><span class="ring" aria-hidden="true"></span><h2 id="health-h">Keep links healthy</h2></div></div>
-        <p class="lede">Pages move and disappear. Linemark checks your links and sorts out the ones that need attention.</p>
-        <div class="split stack">
-          <dl class="rows">
-            <div><dt>Link check</dt><dd>Every link is sorted, so you only fix what's really broken.<span class="pills"><span class="pill dead">Dead</span><span class="pill moved">Moved</span><span class="pill warn">Unverified</span></span></dd></div>
-            <div><dt>Moved pages</dt><dd>Update a bookmark to its new address in one click.</dd></div>
-            <div><dt>Duplicates</dt><dd>Finds the same page saved twice and merges tags and notes into the copy it keeps.</dd></div>
-            <div><dt>Trash</dt><dd>Nothing is deleted straight away. Undo, or restore from Trash.</dd></div>
-          </dl>
-          <figure class="shot">
-            <picture><source media="(max-width: 880px)" srcset="images/home-health-sm.png" width="328" height="446"><img src="images/home-health.png" width="984" height="508" alt="The Broken links view: bookmarks marked dead, moved or unverified, with buttons to trash dead links and check again." loading="lazy"></picture>
-            <figcaption>The broken-link checker marks each link dead, moved or unverified.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="stop has-branch" id="private" style="--l: var(--green)" aria-labelledby="private-h">
-        <div class="stop-head"><div class="stop-name"><span class="ring" aria-hidden="true"></span><h2 id="private-h">Private by default</h2></div></div>
-        <p class="lede">Linemark is local by default. There is no Linemark account and no Linemark server, so there is nothing for anyone to collect.</p>
-        <dl class="table">
-          <div><dt><span class="b" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>Your library</dt><dd>Stored in your browser profile, on your computer. Covers are downloaded once and kept there too.</dd></div>
-          <div><dt><span class="b" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Accounts and tracking</dt><dd><strong>None.</strong> No sign-up, no analytics, no ads, no crash reporting.</dd></div>
-          <div><dt><span class="b" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>Going online</dt><dd>Only when you ask: saving a page, checking links or fetching previews. Linemark then talks to those websites directly.</dd></div>
-          <div><dt><span class="b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>Sync</dt><dd><strong>Off unless you turn it on.</strong> Then your library is encrypted on your device with your passphrase before it goes to your own Google Drive.</dd></div>
-          <div><dt><span class="b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>Leaving</dt><dd>Export to HTML, which any browser can import, or take a full backup, any time.</dd></div>
-        </dl>
-      </section>
-
-      <section class="stop is-branch" id="google" style="--stem: var(--green); --l: var(--amber)" aria-labelledby="google-h">
-        <div class="stop-head"><p class="path"><a href="#private"><span class="pb" style="background: var(--green)" aria-hidden="true"></span>Private by default</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></p><div class="stop-name"><span class="ring" aria-hidden="true"></span><h2 id="google-h">Your Google account</h2></div></div>
-        <p class="lede">Linemark only asks for your Google account if you turn on sync, so your bookmarks can follow you to other computers. Everything else works without it.</p>
-        <div class="consent">
-          <div class="scope">
-            <p class="ask"><span>Linemark asks for one permission, to</span> see, create, and delete its own configuration data in your Google Drive.</p>
-            <code>https://www.googleapis.com/auth/drive.appdata</code>
-            <p class="only">This is a private app folder that only Linemark can use. It isn't visible in your Drive, and Linemark can't see any of your other files.</p>
-          </div>
-          <div class="facts">
-            <div><h3>What it stores there</h3><p>A few files holding your library, encrypted on your computer with a key made from your passphrase (AES-256-GCM) before they're uploaded. Google only ever holds scrambled data, and your passphrase never leaves your device.</p></div>
-            <div><h3>What it doesn't do</h3><p>Linemark has no server. The sign-in token stays in your browser, and nothing is sent to the developer. Your data isn't sold, shared, or used for ads or anything other than syncing your own library.</p></div>
-            <div><h3>How to stop</h3><p>In Linemark, <strong>Settings → Sync → Delete cloud copy</strong> removes every Linemark file from your Drive. You can also remove Linemark's access at any time from your <a href="https://myaccount.google.com/permissions" rel="noopener">Google Account permissions</a>.</p></div>
-          </div>
-        </div>
-        <p class="note">Linemark's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. The full details are in the <a href="privacy.html">privacy policy</a>.</p>
-      </section>
-
-      <section class="terminus" id="install" aria-labelledby="install-h">
-        <h2 id="install-h"><span class="b" aria-hidden="true"><span>L</span></span>Add Linemark to your browser</h2>
-        <p>Free, with no account. Brave, Vivaldi and other Chromium browsers install it from the Chrome Web Store.</p>
-        <div class="actions">
-          <a class="btn btn-p" href="https://chromewebstore.google.com/detail/laapaiiaipeoilipnbhpjmjbdkomhjln" rel="noopener"><span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Add to Chrome</a>
-          <a class="btn btn-s" href="https://microsoftedge.microsoft.com/addons/detail/linemark-%E2%80%94-bookmark-manag/dmcbfeidokchcjodabdggmgjcjmebbdg" rel="noopener">Get it for Edge</a>
-          <a class="btn btn-s" href="privacy.html">Privacy policy</a>
-        </div>
-        <div class="stripe" aria-hidden="true"><i style="background:var(--brand)"></i><i style="background:var(--cobalt)"></i><i style="background:var(--magenta)"></i><i style="background:var(--teal)"></i><i style="background:var(--amber)"></i></div>
-      </section>
-
-      <footer>
-        <a href="privacy.html">Privacy policy</a>
-        <a href="https://github.com/EY4O/linemark/issues" rel="noopener">Support</a>
-        <a href="https://github.com/EY4O/linemark" rel="noopener">Source on GitHub</a>
-        <a href="mailto:support@eternalpose.io">support@eternalpose.io</a>
-        <a href="https://ko-fi.com/looneth" rel="noopener">Support Linemark on Ko-fi</a>
-        <p class="credit">The sample library links to real public websites; the summaries are ours and the covers are drawn placeholders. Line icons from <a href="https://lucide.dev" rel="noopener">Lucide</a>.</p>
-      </footer>
-    </div>
-  </main>
-</div>
-
-<script>
-(() => {
-  const ICON = {
-    'book-open': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
-    'train-front': '<path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/>',
-    'chef-hat': '<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/>',
-    map: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
-    grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
-    star: '<path class="fill" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
-    chevron: '<path d="m9 18 6-6-6-6"/>',
-  };
-  const W = 'var(--on-line)', K = 'var(--brand-ink)'; // bullet lettering: white or signage black, whichever reads on the colour
-  // System stops, then the lines. A branch names its parent; Sleepers is a branch of a branch.
-  const SYS = [
-    { id: 'all', name: 'All bookmarks', color: 'var(--band-ink)', ink: 'var(--band)', face: { icon: 'grid' } },
-    { id: 'unsorted', name: 'Unsorted', color: 'transparent', ring: true, face: {} },
-    { id: 'favorites', name: 'Favorites', color: 'var(--fav)', ink: K, face: { icon: 'star' } },
-  ];
-  const LINES = [
-    { id: 'reading', name: 'Reading', color: 'var(--cobalt)', ink: W, face: { icon: 'book-open' } },
-    { id: 'type', name: 'Typography', parent: 'reading', color: 'var(--green)', ink: K, face: { text: 'Ty' } },
-    { id: 'essays', name: 'Essays', parent: 'reading', color: 'var(--slate)', ink: W, face: { text: 'Es' } },
-    { id: 'design', name: 'Design', color: 'var(--magenta)', ink: W, face: { text: 'De' } },
-    { id: 'maps', name: 'Maps', parent: 'design', color: 'var(--clay)', ink: W, face: { icon: 'map' } },
-    { id: 'travel', name: 'Travel', color: 'var(--teal)', ink: W, face: { icon: 'train-front' } },
-    { id: 'trains', name: 'Trains', parent: 'travel', color: 'var(--amber)', ink: K, face: { text: 'Tr' } },
-    { id: 'sleepers', name: 'Sleepers', parent: 'trains', color: 'var(--rose)', ink: K, face: { emoji: '🛏️' } },
-    { id: 'japan', name: 'Japan', parent: 'travel', color: 'var(--signal)', ink: W, face: { emoji: '🗻' } },
-    { id: 'cooking', name: 'Cooking', color: 'var(--olive)', ink: K, face: { icon: 'chef-hat' } },
-    { id: 'work', name: 'Work', color: 'var(--violet)', ink: W, face: { emoji: '🗂️' } },
-  ];
-  const BOOKMARKS = [
-    { line: 'reading', title: 'Local-first software', url: 'https://www.inkandswitch.com/local-first/', tags: ['essays', 'sync'], when: '3d ago', text: 'An essay on apps that keep your data on your own device and still collaborate and sync without a server in charge.' },
-    { line: 'reading', title: 'The Pudding', url: 'https://pudding.cool/', tags: ['data', 'essays'], when: 'Sep 28', text: 'Visual essays that explain ideas with data and interactive charts, on music, language, sport and culture.' },
-    { line: 'type', title: "Butterick's Practical Typography", url: 'https://practicaltypography.com/', tags: ['type', 'reference'], when: 'Oct 2', fav: true, text: 'A free online guide to typography for writers, covering point size, line length, line spacing and choosing fonts.' },
-    { line: 'type', title: 'The Elements of Typographic Style Applied to the Web', url: 'http://webtypography.net/', tags: ['type', 'web'], when: 'Sep 30', text: 'Classic typographic rules translated into HTML and CSS: rhythm, measure, and setting text that reads well.' },
-    { line: 'type', title: 'Typewolf', url: 'https://www.typewolf.com/', tags: ['type', 'fonts'], when: '5d ago', text: 'Which fonts are popular right now, with real sites as examples and suggestions for pairing typefaces.' },
-    { line: 'essays', title: 'Paul Graham: Essays', url: 'https://paulgraham.com/articles.html', tags: ['essays', 'startups'], when: 'Sep 21', text: 'Essays on startups, programming and how to think about work, written over two decades.' },
-    { line: 'essays', title: 'Dan Luu', url: 'https://danluu.com/', tags: ['essays'], when: 'Sep 19', text: 'Long-form essays on programming, hardware and how organisations work, with the data behind each claim.' },
-    { line: 'design', title: 'Refactoring UI', url: 'https://www.refactoringui.com/', tags: ['ui'], when: 'yesterday', text: 'Practical tactics for interface design: visual hierarchy, spacing systems, choosing colours and adding depth.' },
-    { line: 'design', title: 'Lucide icons', url: 'https://lucide.dev/', tags: ['icons'], when: 'Oct 1', text: 'An open-source icon set drawn on one consistent stroke. The line icons in Linemark come from it.' },
-    { line: 'maps', title: 'Transit Maps', url: 'https://transitmap.net/', tags: ['maps', 'type'], when: 'Sep 26', text: 'A long-running blog reviewing transit maps from cities around the world, official and fan-made.' },
-    { line: 'maps', title: 'Axis Maps cartography guide', url: 'https://www.axismaps.com/guide', tags: ['maps', 'reference'], when: 'Sep 24', text: 'A practical guide to making maps: projections, generalisation, colour and labelling, from a cartography studio.' },
-    { line: 'travel', title: 'Rome2Rio', url: 'https://www.rome2rio.com/', tags: ['planning'], when: 'Sep 15', text: 'Compares trains, buses, flights and ferries between any two places, with rough journey times and prices.' },
-    { line: 'travel', title: 'Wikivoyage', url: 'https://www.wikivoyage.org/', tags: ['guides'], when: 'Sep 14', text: 'A free travel guide anyone can edit, with city pages covering getting around, where to eat and where to sleep.' },
-    { line: 'trains', title: 'The Man in Seat 61', url: 'https://www.seat61.com/', tags: ['trains'], when: 'Sep 12', fav: true, text: 'Guides to travelling by train worldwide: routes, fares, sleeper train cabins and how to book tickets.' },
-    { line: 'sleepers', title: 'Nightjet', url: 'https://www.nightjet.com/', tags: ['trains', 'sleeper'], when: 'Sep 12', text: 'Austrian Railways night trains across Europe, with seats, couchettes and sleeper cabins you can book end to end.' },
-    { line: 'sleepers', title: 'European Sleeper', url: 'https://www.europeansleeper.eu/', tags: ['trains', 'sleeper'], when: 'Sep 11', text: 'A cooperative running a sleeper train between Brussels, Amsterdam, Berlin and Prague, with couchettes and sleeper compartments.' },
-    { line: 'japan', title: 'japan-guide.com', url: 'https://www.japan-guide.com/', tags: ['guides', 'trains'], when: 'Sep 9', text: 'A long-standing travel guide to Japan: regions, rail passes, seasons and what to see in each city.' },
-    { line: 'cooking', title: 'Serious Eats', url: 'https://www.seriouseats.com/', tags: ['recipes'], when: '2d ago', fav: true, text: 'Recipes tested many times over, with the food science explained: why you salt meat early and how to get a good sear.' },
-    { line: 'cooking', title: 'Budget Bytes', url: 'https://www.budgetbytes.com/', tags: ['recipes', 'cheap'], when: 'Sep 27', text: 'Recipes priced out per serving, built around a few cheap staples and meals that keep for the week.' },
-    { line: 'work', title: 'Shape Up', url: 'https://basecamp.com/shapeup', tags: ['process'], when: 'Sep 22', text: 'A free book on shaping work into six-week cycles, writing pitches and setting an appetite before you start.' },
-    { line: null, title: 'Harry Beck', url: 'https://en.wikipedia.org/wiki/Harry_Beck', tags: ['maps'], when: 'just now', cover: 'var(--sky)', coverInk: K, text: 'The engineering draughtsman who drew the 1933 London Underground diagram, the model for most transit maps since.' },
-    { line: null, title: 'Hacker News', url: 'https://news.ycombinator.com/', tags: [], when: 'just now', cover: 'var(--clay)', coverInk: W, text: 'Links and discussion on programming, startups and science, ranked by votes.' },
-  ];
-  const byId = Object.fromEntries([...SYS, ...LINES].map((l) => [l.id, l]));
-  const kids = (id) => LINES.filter((l) => (l.parent || null) === id);
-  const pathOf = (id) => { const out = []; for (let l = byId[id]; l?.parent; l = byId[l.parent]) out.unshift(byId[l.parent]); return out; };
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const host = (u) => new URL(u).hostname.replace(/^www\./, '');
-  const svg = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
-  const bullet = (l, extra = '') => {
-    const f = l.face;
-    const inner = f.icon ? svg(f.icon) : f.emoji ? `<span class="emo">${f.emoji}</span>` : f.text ? esc(f.text) : '';
-    return `<span class="b${l.ring ? ' ring' : ''} ${extra}" style="background:${l.color};color:${l.ink || 'inherit'};--c:${l.color}" aria-hidden="true">${inner}</span>`;
-  };
-  const inStation = (id) => (b) => id === 'all' || (id === 'unsorted' ? !b.line : id === 'favorites' ? b.fav : b.line === id);
-  const count = (id) => BOOKMARKS.filter(inStation(id)).length;
-  // All bookmarks shows the lines interleaved, as a mixed library would be.
-  const mixed = (() => { const groups = [...LINES.map((l) => BOOKMARKS.filter((b) => b.line === l.id)), BOOKMARKS.filter((b) => !b.line)]; const out = []; for (let i = 0; out.length < BOOKMARKS.length; i++) for (const g of groups) if (g[i]) out.push(g[i]); return out; })();
-
-  const $sys = document.getElementById('sys');
-  const $lines = document.getElementById('lines');
-  const $tags = document.getElementById('tags');
-  const $hereId = document.getElementById('here-id');
-  const $here = document.getElementById('here');
-  const $above = document.getElementById('above');
-  const $cards = document.getElementById('cards');
-  const $q = document.getElementById('q');
-  const $stripe = document.getElementById('stripe');
-  const $status = document.getElementById('status');
-  let current = 'all';
-  let view = 'cards';
-  let showAll = false;
-  const open = new Set(['reading', 'design', 'travel', 'trains']);
-  const narrow = window.matchMedia('(max-width: 880px)');
-
-  // ---- the band ----
-  const stopBtn = (l, label) => `<button type="button" class="ln" data-line="${l.id}" aria-pressed="${l.id === current}" aria-label="${esc(label)}, ${count(l.id)}">${bullet(l)}<span class="nm">${esc(l.name)}</span><span class="n tnum" aria-hidden="true">${count(l.id) || ''}</span></button>`;
-  function lineNode(l) {
-    const ks = kids(l.id);
-    const isOpen = open.has(l.id);
-    const label = [...pathOf(l.id).map((p) => p.name), l.name].join(' › ');
-    return `<div class="node"><div class="row" style="--c:${l.color}">${ks.length
-      ? `<button type="button" class="twisty" data-twisty="${l.id}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Collapse' : 'Expand'} ${esc(l.name)}">${svg('chevron')}</button>`
-      : '<span class="twisty" aria-hidden="true"></span>'}${stopBtn(l, label)}</div>${ks.length ? `<div class="kids" style="--stem:${l.color}"${isOpen ? '' : ' hidden'}>${ks.map(lineNode).join('')}</div>` : ''}</div>`;
-  }
-  const tagCounts = (() => { const m = new Map(); for (const b of BOOKMARKS) for (const t of b.tags) m.set(t, (m.get(t) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); })();
-  function renderBand() {
-    $sys.innerHTML = SYS.map((l) => `<div class="row">${stopBtn(l, l.name)}</div>`).join('');
-    $lines.innerHTML = kids(null).map(lineNode).join('');
-    const q = $q.value.trim().toLowerCase();
-    $tags.innerHTML = tagCounts.map(([t, n]) => `<button type="button" class="tag-pill" data-tag="${esc(t)}" aria-pressed="${q === '#' + t}">#${esc(t)}<span class="n tnum">${n}</span></button>`).join('');
-  }
-
-  // ---- search ----
-  const terms = (q) => q.toLowerCase().split(/\s+/).filter(Boolean);
-  const mark = (text, words) => {
-    let out = esc(text);
-    for (const w of words) {
-      const re = new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-      out = out.replace(re, '<mark>$1</mark>');
-    }
-    return out;
-  };
-  const snippet = (text, words) => {
-    const lower = text.toLowerCase();
-    const at = Math.min(...words.map((w) => { const i = lower.indexOf(w); return i < 0 ? Infinity : i; }));
-    if (!isFinite(at)) return '';
-    const start = Math.max(0, text.lastIndexOf(' ', Math.max(0, at - 40)) + 1);
-    const end = Math.min(text.length, at + 90);
-    return (start > 0 ? '…' : '') + mark(text.slice(start, end), words) + (end < text.length ? '…' : '');
-  };
-  const matcher = (raw) => {
-    const tagTerms = terms(raw).filter((w) => w.startsWith('#')).map((w) => w.slice(1));
-    const words = terms(raw).filter((w) => !w.startsWith('#'));
-    const test = (b) => !tagTerms.some((t) => !b.tags.some((x) => x.startsWith(t))) && words.every((w) => `${b.title} ${b.tags.join(' ')} ${host(b.url)} ${b.text}`.toLowerCase().includes(w));
-    return { words, test };
-  };
-
-  // ---- the station ----
-  function card(b, words) {
-    const l = byId[b.line];
-    const h = host(b.url);
-    const inTitle = words.length && words.every((w) => `${b.title} ${b.tags.join(' ')}`.toLowerCase().includes(w));
-    const snip = words.length && !inTitle ? snippet(b.text, words) : '';
-    const pc = l ? l.color : b.cover, pi = l ? l.ink : b.coverInk;
-    const onLine = l ? bullet(l, 'on-line') : '<span class="b on-line ring" aria-hidden="true"></span>';
-    return `<article class="card">
-      <div class="cover-wrap"><div class="cov" style="--pc:${pc};--pi:${pi}"><span class="fav" aria-hidden="true">${esc(h[0].toUpperCase())}</span><span class="host">${esc(h).replace(/\./g, '.<wbr>')}</span></div>${onLine}</div>
-      <div class="card-body">
-        ${l ? bullet(l, 'hl') : '<span class="b hl ring" aria-hidden="true"></span>'}
-        <h4><a href="${esc(b.url)}" rel="noopener">${words.length ? mark(b.title, words) : esc(b.title)}</a></h4>
-        ${snip ? `<p class="snip"><span class="tag">IN PAGE</span>${snip}</p>` : `<p class="excerpt">${esc(b.text)}</p>`}
-        ${b.tags.length ? `<p class="tags">${b.tags.map((t) => '#' + esc(t)).join(' ')}</p>` : ''}
-        <p class="meta"><span class="fv" aria-hidden="true">${esc(h[0].toUpperCase())}</span><span class="h">${esc(h)}</span><span class="w">· ${esc(b.when)}</span>${b.fav ? `<svg class="star" viewBox="0 0 24 24" role="img" aria-label="Favorite">${ICON.star}</svg>` : ''}</p>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="in pair">
+      <h1 class="big" id="hero-h">You saved it somewhere.</h1>
+      <div>
+        <p class="lede">Linemark is a bookmark manager for Chrome and Edge. It sorts what you save onto coloured lines, so you can get back to it.</p>
+        <div class="buttons"><a class="btn first" href="https://chromewebstore.google.com/detail/laapaiiaipeoilipnbhpjmjbdkomhjln">Add to Chrome</a><a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/linemark-%E2%80%94-bookmark-manag/dmcbfeidokchcjodabdggmgjcjmebbdg">Get it for Edge</a></div>
       </div>
-    </article>`;
-  }
-  function render() {
-    const raw = $q.value.trim();
-    const { words, test } = matcher(raw);
-    const station = byId[current];
-    const pool = (current === 'all' ? mixed : BOOKMARKS).filter(inStation(current));
-    const list = pool.filter(test);
-    const path = pathOf(current);
-    const summary = raw ? `${list.length} of ${pool.length} match` : `${list.length} link${list.length === 1 ? '' : 's'}`;
-    $here.style.setProperty('--c', current === 'all' ? 'var(--brand)' : current === 'unsorted' ? 'var(--ink-3)' : station.color);
-    $hereId.innerHTML = `${current === 'all' ? `<span class="b" style="background:var(--brand);color:var(--brand-ink)" aria-hidden="true">${svg('grid')}</span>` : bullet(station)}
-      <div class="here-text">${path.length ? `<nav class="here-path" aria-label="Parent lines">${path.map((p) => `<button type="button" data-line="${p.id}"><span class="dot" style="background:${p.color}"></span>${esc(p.name)}</button>`).join(svg('chevron'))}</nav>` : ''}
-        <h3>${esc(station.name)} <span class="count tnum">${raw ? `<b>${list.length}</b> of ${pool.length} match` : `<b>${list.length}</b> link${list.length === 1 ? '' : 's'}`}</span></h3></div>`;
-    $status.textContent = `${[...path.map((p) => p.name), station.name].join(' › ')}: ${summary}`;
-    const ks = kids(LINES.some((l) => l.id === current) ? current : '-');
-    const elsewhere = raw && current !== 'all' ? mixed.filter((b) => !inStation(current)(b) && test(b)).length : 0;
-    $above.innerHTML = (ks.length && !raw ? `<div class="transfers"><span>Branches</span>${ks.map((k) => `<button type="button" class="fchip" data-line="${k.id}">${bullet(k)}${esc(k.name)}<span class="n tnum">${count(k.id)}</span></button>`).join('')}</div>` : '')
-      + (elsewhere ? `<p class="elsewhere">${elsewhere} more in other lines. <button type="button" data-line="all">Search All bookmarks</button></p>` : '');
-    $cards.className = `cards ${view === 'list' ? 'list' : ''}`;
-    if (!list.length) {
-      $cards.innerHTML = `<div class="empty"><strong>${raw ? `No sample bookmarks here match “${esc(raw)}”.` : 'Nothing on this line yet.'}</strong>Try “sleeper train” or #type, or choose All bookmarks.</div>`;
-      return;
-    }
-    const cut = narrow.matches && !showAll && !raw && list.length > 6;
-    $cards.innerHTML = (cut ? list.slice(0, 6) : list).map((b) => card(b, words)).join('') + (cut ? `<button type="button" class="more" id="more">Show all ${list.length} sample bookmarks</button>` : '');
-  }
+    </div>
+    <!-- two drawings of the same thing: one for wide screens, one with fewer, larger labels for phones -->
+      <svg class="untangle wide" viewBox="0 0 1440 560" role="img" aria-label="A grey tangle of loose pages runs into Linemark and comes out as five coloured lines, with each bookmark a named station">
+        <defs><g id="loose"><rect x="-27" y="-35" width="54" height="70" rx="3"/><path d="M-18 -22H14M-18 -11H18M-18 -1H10M-18 9H18"/></g></defs>
+        <g class="threads">
+          <path class="gap" d="M-900 321C-735 321 -276 357 -30 321C216 285 333 168 393 130C453 92 294 113 284 121C274 129 335 171 340 172C344 173 346 122 308 125C270 129 176 153 140 191C104 228 136 316 117 323C97 331 36 264 38 231C39 198 111 120 125 148C139 177 40 364 112 378C184 392 418 246 505 222C592 198 544 245 570 250C596 255 627 250 640 250"/><path class="t0" d="M-900 321C-735 321 -276 357 -30 321C216 285 333 168 393 130C453 92 294 113 284 121C274 129 335 171 340 172C344 173 346 122 308 125C270 129 176 153 140 191C104 228 136 316 117 323C97 331 36 264 38 231C39 198 111 120 125 148C139 177 40 364 112 378C184 392 418 246 505 222C592 198 544 245 570 250C596 255 627 250 640 250"/>
+          <path class="gap" d="M-900 468C-735 468 -228 521 -30 468C168 415 56 224 143 191C231 159 384 270 430 296C477 322 419 310 386 330C353 350 314 404 257 401C199 398 65 366 82 316C100 266 339 170 349 139C359 108 173 151 137 151C101 152 145 77 159 141C173 206 144 471 210 491C275 512 437 294 505 251C573 208 544 262 570 265C596 268 627 265 640 265"/><path class="t1" d="M-900 468C-735 468 -228 521 -30 468C168 415 56 224 143 191C231 159 384 270 430 296C477 322 419 310 386 330C353 350 314 404 257 401C199 398 65 366 82 316C100 266 339 170 349 139C359 108 173 151 137 151C101 152 145 77 159 141C173 206 144 471 210 491C275 512 437 294 505 251C573 208 544 262 570 265C596 268 627 265 640 265"/>
+          <path class="gap" d="M-900 132C-735 132 -241 131 -30 132C181 133 151 81 208 136C265 192 227 382 270 425C313 468 473 367 436 362C399 357 144 387 76 397C9 408 33 459 79 418C126 377 280 171 323 183C366 195 362 454 305 480C249 506 57 344 26 320C-5 296 52 363 143 355C234 348 424 294 505 280C586 266 544 280 570 280C596 280 627 280 640 280"/><path class="t2" d="M-900 132C-735 132 -241 131 -30 132C181 133 151 81 208 136C265 192 227 382 270 425C313 468 473 367 436 362C399 357 144 387 76 397C9 408 33 459 79 418C126 377 280 171 323 183C366 195 362 454 305 480C249 506 57 344 26 320C-5 296 52 363 143 355C234 348 424 294 505 280C586 266 544 280 570 280C596 280 627 280 640 280"/>
+          <path class="gap" d="M-900 412C-735 412 -260 404 -30 412C200 420 275 455 312 454C350 453 148 437 168 407C188 377 379 331 418 295C457 259 413 244 374 219C336 194 272 147 216 165C160 184 82 318 77 316C72 314 200 165 190 156C179 147 6 274 22 268C37 262 179 115 271 122C363 130 448 276 505 309C562 342 544 298 570 295C596 292 627 295 640 295"/><path class="t3" d="M-900 412C-735 412 -260 404 -30 412C200 420 275 455 312 454C350 453 148 437 168 407C188 377 379 331 418 295C457 259 413 244 374 219C336 194 272 147 216 165C160 184 82 318 77 316C72 314 200 165 190 156C179 147 6 274 22 268C37 262 179 115 271 122C363 130 448 276 505 309C562 342 544 298 570 295C596 292 627 295 640 295"/>
+          <path class="gap" d="M-900 286C-735 286 -273 267 -30 286C213 305 316 361 376 386C436 412 271 447 286 420C301 393 477 235 456 244C436 254 209 437 177 472C146 508 255 495 291 432C327 368 340 142 368 137C395 132 451 352 435 406C419 460 316 472 285 419C254 367 231 147 273 131C315 116 449 304 505 338C561 372 544 315 570 310C596 305 627 310 640 310"/><path class="t4" d="M-900 286C-735 286 -273 267 -30 286C213 305 316 361 376 386C436 412 271 447 286 420C301 393 477 235 456 244C436 254 209 437 177 472C146 508 255 495 291 432C327 368 340 142 368 137C395 132 451 352 435 406C419 460 316 472 285 419C254 367 231 147 273 131C315 116 449 304 505 338C561 372 544 315 570 310C596 305 627 310 640 310"/>
+        </g>
+        <g class="pages"><use href="#loose" transform="translate(325 280) rotate(5)"/><use href="#loose" transform="translate(186 330) rotate(17)"/><use href="#loose" transform="translate(259 197) rotate(-23)"/><use href="#loose" transform="translate(317 354) rotate(-23)"/><use href="#loose" transform="translate(130 262) rotate(-21)"/><use href="#loose" transform="translate(363 219) rotate(-6)"/><use href="#loose" transform="translate(212 400) rotate(-1)"/><use href="#loose" transform="translate(177 161) rotate(-31)"/><use href="#loose" transform="translate(410 329) rotate(15)"/><use href="#loose" transform="translate(82 339) rotate(15)"/><use href="#loose" transform="translate(332 131) rotate(26)"/><use href="#loose" transform="translate(311 446) rotate(-16)"/><use href="#loose" transform="translate(62 187) rotate(29)"/></g>
+        <g class="tracks"><path style="--c: var(--cobalt)" pathLength="1" d="M640 250H700L866 84H3000"/><path style="--c: var(--magenta)" pathLength="1" d="M640 265H726L809 182H3000"/><path style="--c: var(--teal)" pathLength="1" d="M640 280H752H3000"/><path style="--c: var(--amber)" pathLength="1" d="M640 295H726L809 378H3000"/><path style="--c: var(--green)" pathLength="1" d="M640 310H700L866 476H3000"/></g>
+        <g class="stops"><circle cx="930" cy="84" r="10"/><circle cx="1120" cy="84" r="10"/><circle cx="930" cy="182" r="10"/><circle cx="1120" cy="182" r="10"/><circle cx="1310" cy="182" r="10" class="far"/><circle cx="930" cy="280" r="10"/><circle cx="1120" cy="280" r="10"/><circle cx="1310" cy="280" r="10" class="far"/><circle cx="930" cy="378" r="10"/><circle cx="1120" cy="378" r="10"/><circle cx="930" cy="476" r="10"/><circle cx="1120" cy="476" r="10"/></g>
+        <g class="labels"><text x="920" y="62">Local-first software</text><text x="1110" y="62">The Pudding</text><text x="920" y="160">Refactoring UI</text><text x="1110" y="160">Transit Maps</text><text x="1300" y="160" class="far">Lucide icons</text><text x="920" y="258">Rome2Rio</text><text x="1110" y="258">Wikivoyage</text><text x="1300" y="258" class="far">japan-guide.com</text><text x="920" y="356">The Man in Seat 61</text><text x="1110" y="356">Nightjet</text><text x="920" y="454">Serious Eats</text><text x="1110" y="454">Budget Bytes</text></g>
+        <image href="images/linemark.svg" x="572" y="212" width="136" height="136"/>
+      </svg>
+      <svg class="untangle narrow" viewBox="0 0 390 490" role="img" aria-label="A grey tangle of loose pages runs into Linemark and comes out as five coloured lines, with each bookmark a named station">
+        <g class="threads">
+          <path class="gap" d="M170 15C184 16 241 21 244 22C246 23 168 1 184 19C200 38 299 109 328 121C357 132 344 90 335 81C327 72 331 68 282 76C233 83 122 117 80 120C37 122 13 89 57 88C100 87 313 86 310 113C307 140 91 196 40 232C-11 268 42 277 43 300C44 323 43 342 43 352"/><path class="t0" d="M170 15C184 16 241 21 244 22C246 23 168 1 184 19C200 38 299 109 328 121C357 132 344 90 335 81C327 72 331 68 282 76C233 83 122 117 80 120C37 122 13 89 57 88C100 87 313 86 310 113C307 140 91 196 40 232C-11 268 42 277 43 300C44 323 43 342 43 352"/>
+          <path class="gap" d="M183 9C211 20 314 35 333 67C352 99 290 160 282 178C274 197 293 173 290 166C286 160 267 163 264 144C261 125 280 55 274 65C268 75 232 198 233 197C234 197 260 83 279 63C298 43 375 58 332 91C289 123 107 192 54 232C1 272 52 277 52 300C52 323 52 342 52 352"/><path class="t1" d="M183 9C211 20 314 35 333 67C352 99 290 160 282 178C274 197 293 173 290 166C286 160 267 163 264 144C261 125 280 55 274 65C268 75 232 198 233 197C234 197 260 83 279 63C298 43 375 58 332 91C289 123 107 192 54 232C1 272 52 277 52 300C52 323 52 342 52 352"/>
+          <path class="gap" d="M144 9C181 22 297 64 338 79C379 95 395 72 361 90C326 107 178 158 157 170C136 183 222 164 250 157C279 150 332 148 307 133C282 118 148 93 117 77C85 62 137 29 140 50C144 71 149 152 135 187C121 221 82 210 68 232C54 254 62 277 61 300C60 323 61 342 61 352"/><path class="t2" d="M144 9C181 22 297 64 338 79C379 95 395 72 361 90C326 107 178 158 157 170C136 183 222 164 250 157C279 150 332 148 307 133C282 118 148 93 117 77C85 62 137 29 140 50C144 71 149 152 135 187C121 221 82 210 68 232C54 254 62 277 61 300C60 323 61 342 61 352"/>
+          <path class="gap" d="M286 14C279 44 256 144 249 172C242 201 228 181 248 163C268 144 382 75 356 74C331 74 168 158 113 161C59 163 77 86 70 87C63 89 81 160 77 168C73 176 48 155 47 131C46 108 64 26 71 45C77 64 82 184 82 232C82 280 72 277 70 300C68 323 70 342 70 352"/><path class="t3" d="M286 14C279 44 256 144 249 172C242 201 228 181 248 163C268 144 382 75 356 74C331 74 168 158 113 161C59 163 77 86 70 87C63 89 81 160 77 168C73 176 48 155 47 131C46 108 64 26 71 45C77 64 82 184 82 232C82 280 72 277 70 300C68 323 70 342 70 352"/>
+          <path class="gap" d="M100 11C148 22 347 41 352 70C356 98 184 157 124 162C65 167 0 96 37 95C74 95 279 172 318 159C357 146 235 31 244 26C253 20 353 106 364 128C375 151 357 158 300 143C243 128 102 34 63 51C25 68 93 185 96 232C99 279 82 277 79 300C76 323 79 342 79 352"/><path class="t4" d="M100 11C148 22 347 41 352 70C356 98 184 157 124 162C65 167 0 96 37 95C74 95 279 172 318 159C357 146 235 31 244 26C253 20 353 106 364 128C375 151 357 158 300 143C243 128 102 34 63 51C25 68 93 185 96 232C99 279 82 277 79 300C76 323 79 342 79 352"/>
+        </g>
+        <g class="pages"><use href="#loose" transform="translate(253 108) rotate(11) scale(0.62)"/><use href="#loose" transform="translate(146 129) rotate(3) scale(0.62)"/><use href="#loose" transform="translate(202 72) rotate(-21) scale(0.62)"/><use href="#loose" transform="translate(247 140) rotate(7) scale(0.62)"/><use href="#loose" transform="translate(102 100) rotate(8) scale(0.62)"/><use href="#loose" transform="translate(283 82) rotate(7) scale(0.62)"/><use href="#loose" transform="translate(166 159) rotate(-10) scale(0.62)"/><use href="#loose" transform="translate(139 57) rotate(-22) scale(0.62)"/><use href="#loose" transform="translate(319 129) rotate(-13) scale(0.62)"/><use href="#loose" transform="translate(65 133) rotate(7) scale(0.62)"/><use href="#loose" transform="translate(259 44) rotate(29) scale(0.62)"/><use href="#loose" transform="translate(243 179) rotate(-12) scale(0.62)"/><use href="#loose" transform="translate(49 68) rotate(-26) scale(0.62)"/></g>
+        <g class="tracks"><path style="--c: var(--cobalt)" pathLength="1" d="M90 332H112L208 236H900"/><path style="--c: var(--magenta)" pathLength="1" d="M90 342H124L172 294H900"/><path style="--c: var(--teal)" pathLength="1" d="M90 352H136H900"/><path style="--c: var(--amber)" pathLength="1" d="M90 362H124L172 410H900"/><path style="--c: var(--green)" pathLength="1" d="M90 372H112L208 468H900"/></g>
+        <g class="stops"><circle cx="232" cy="236" r="7.5"/><circle cx="356" cy="236" r="7.5"/><circle cx="232" cy="294" r="7.5"/><circle cx="356" cy="294" r="7.5"/><circle cx="232" cy="352" r="7.5"/><circle cx="356" cy="352" r="7.5"/><circle cx="232" cy="410" r="7.5"/><circle cx="356" cy="410" r="7.5"/><circle cx="232" cy="468" r="7.5"/><circle cx="356" cy="468" r="7.5"/></g>
+        <g class="labels"><text x="225" y="220">Local-first software</text><text x="225" y="278">Refactoring UI</text><text x="225" y="336">Rome2Rio</text><text x="225" y="394">The Man in Seat 61</text><text x="225" y="452">Serious Eats</text></g>
+        <image href="images/linemark.svg" x="16" y="306" width="92" height="92"/>
+      </svg>
+  </section>
 
-  const $pane = document.querySelector('.pane');
-  function choose(id) {
-    current = id;
-    showAll = false;
-    $pane.scrollTop = 0;
-    for (let l = byId[id]; l?.parent; l = byId[l.parent]) open.add(l.parent);
-    const l = byId[id];
-    $stripe.classList.remove('arrive', 'on');
-    if (LINES.includes(l)) { $stripe.style.setProperty('--sweep', l.color); void $stripe.offsetWidth; $stripe.classList.add('on'); }
-    renderBand();
-    render();
-  }
+  <section class="in why" aria-label="What it fixes">
+    <ul>
+        <li><p class="before">“It was about sleeper trains, I think.”</p><div class="after" style="--c: var(--cobalt)"><h2>Search the words inside the page.</h2><p>Linemark keeps the text of what you save, and shows you the passage that matched.</p></div></li>
+        <li><p class="before">Forty tabs you’re afraid to close.</p><div class="after" style="--c: var(--teal)"><h2>Save the whole window in one go.</h2><p>Tab groups become lines. Open a line later and it comes back as a tab group in its colour.</p></div></li>
+        <li><p class="before">A link that goes nowhere.</p><div class="after" style="--c: var(--signal)"><h2>Know before you click.</h2><p>Linemark checks your links and marks each one dead, moved or unverified.</p></div></li>
+        <li><p class="before">The same page, saved twice.</p><div class="after" style="--c: var(--green)"><h2>Merge it into one.</h2><p>Tags and notes from both copies are kept.</p></div></li>
+    </ul>
+  </section>
 
-  document.getElementById('try').addEventListener('click', (e) => {
-    const tw = e.target.closest('[data-twisty]');
-    if (tw) { const id = tw.dataset.twisty; open.has(id) ? open.delete(id) : open.add(id); renderBand(); $lines.querySelector(`[data-twisty="${id}"]`)?.focus(); return; }
-    const tag = e.target.closest('[data-tag]');
-    if (tag) { const q = '#' + tag.dataset.tag; $q.value = $q.value.trim().toLowerCase() === q ? '' : q; current = 'all'; renderBand(); render(); $tags.querySelector(`[data-tag="${tag.dataset.tag}"]`)?.focus(); return; }
-    const v = e.target.closest('[data-view]');
-    if (v) { view = v.dataset.view; for (const b of document.querySelectorAll('.seg [data-view]')) b.setAttribute('aria-pressed', String(b === v)); render(); return; }
-    const ln = e.target.closest('[data-line]');
-    if (ln) { const wasBand = !!ln.closest('.lines'); choose(ln.dataset.line); if (wasBand) document.querySelector(`.lines [data-line="${ln.dataset.line}"]`)?.focus(); return; }
-    if (e.target.id === 'more') { showAll = true; render(); $cards.querySelectorAll('h4 a')[6]?.focus(); }
-  });
-  $q.addEventListener('input', () => { renderBand(); render(); });
-  narrow.addEventListener('change', render);
-  document.querySelector('.tries').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $q.value = b.dataset.q; renderBand(); render(); $q.focus(); });
-  renderBand();
-  render();
+  <!-- ---------- the sample library: the list is the data; the script below filters it ---------- -->
+  <section class="try" id="library" aria-labelledby="library-h">
+    <div class="in">
+      <div class="pair">
+        <h2 class="title" id="library-h">Go on, look for something.</h2>
+        <p class="lede">A sample library of 22 links. Type a word you half remember, and Linemark looks inside every page.</p>
+      </div>
+      <div id="controls" hidden>
+        <div class="search" role="search">
+          <label class="vh" for="find">Search the sample library</label>
+          <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="find" type="search" placeholder="Search for a word" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </div>
+        <div class="hints">Try <button type="button">sleeper train</button><button type="button">spacing</button><button type="button">salt</button></div>
+        <div class="chips" role="group" aria-label="Lines"></div>
+        <p class="count" id="count" role="status"></p>
+      </div>
+      <ul class="results" id="results">
+        <li style="--c: var(--cobalt)" data-line="reading" data-tags="essays, sync"><h3><a href="https://www.inkandswitch.com/local-first/">Local-first software</a></h3><p class="on">Reading · inkandswitch.com</p><p>An essay on apps that keep your data on your own device and still collaborate and sync without a server in charge.</p></li>
+        <li style="--c: var(--cobalt)" data-line="reading" data-tags="data, essays"><h3><a href="https://pudding.cool/">The Pudding</a></h3><p class="on">Reading · pudding.cool</p><p>Visual essays that explain ideas with data and interactive charts, on music, language, sport and culture.</p></li>
+        <li style="--c: var(--green)" data-line="type" data-tags="type, reference"><h3><a href="https://practicaltypography.com/">Butterick’s Practical Typography</a></h3><p class="on">Typography · practicaltypography.com</p><p>A free online guide to typography for writers, covering point size, line length, line spacing and choosing fonts.</p></li>
+        <li style="--c: var(--green)" data-line="type" data-tags="type, web"><h3><a href="http://webtypography.net/">The Elements of Typographic Style Applied to the Web</a></h3><p class="on">Typography · webtypography.net</p><p>Classic typographic rules translated into HTML and CSS: rhythm, measure, and setting text that reads well.</p></li>
+        <li style="--c: var(--green)" data-line="type" data-tags="type, fonts"><h3><a href="https://www.typewolf.com/">Typewolf</a></h3><p class="on">Typography · typewolf.com</p><p>Which fonts are popular right now, with real sites as examples and suggestions for pairing typefaces.</p></li>
+        <li style="--c: var(--slate)" data-line="essays" data-tags="essays, startups"><h3><a href="https://paulgraham.com/articles.html">Paul Graham: Essays</a></h3><p class="on">Essays · paulgraham.com</p><p>Essays on startups, programming and how to think about work, written over two decades.</p></li>
+        <li style="--c: var(--slate)" data-line="essays" data-tags="essays"><h3><a href="https://danluu.com/">Dan Luu</a></h3><p class="on">Essays · danluu.com</p><p>Long-form essays on programming, hardware and how organisations work, with the data behind each claim.</p></li>
+        <li style="--c: var(--magenta)" data-line="design" data-tags="ui"><h3><a href="https://www.refactoringui.com/">Refactoring UI</a></h3><p class="on">Design · refactoringui.com</p><p>Practical tactics for interface design: visual hierarchy, spacing systems, choosing colours and adding depth.</p></li>
+        <li style="--c: var(--magenta)" data-line="design" data-tags="icons"><h3><a href="https://lucide.dev/">Lucide icons</a></h3><p class="on">Design · lucide.dev</p><p>An open-source icon set drawn on one consistent stroke. The line icons in Linemark come from it.</p></li>
+        <li style="--c: var(--clay)" data-line="maps" data-tags="maps, type"><h3><a href="https://transitmap.net/">Transit Maps</a></h3><p class="on">Maps · transitmap.net</p><p>A long-running blog reviewing transit maps from cities around the world, official and fan-made.</p></li>
+        <li style="--c: var(--clay)" data-line="maps" data-tags="maps, reference"><h3><a href="https://www.axismaps.com/guide">Axis Maps cartography guide</a></h3><p class="on">Maps · axismaps.com</p><p>A practical guide to making maps: projections, generalisation, colour and labelling, from a cartography studio.</p></li>
+        <li style="--c: var(--teal)" data-line="travel" data-tags="planning"><h3><a href="https://www.rome2rio.com/">Rome2Rio</a></h3><p class="on">Travel · rome2rio.com</p><p>Compares trains, buses, flights and ferries between any two places, with rough journey times and prices.</p></li>
+        <li style="--c: var(--teal)" data-line="travel" data-tags="guides"><h3><a href="https://www.wikivoyage.org/">Wikivoyage</a></h3><p class="on">Travel · wikivoyage.org</p><p>A free travel guide anyone can edit, with city pages covering getting around, where to eat and where to sleep.</p></li>
+        <li style="--c: var(--amber)" data-line="trains" data-tags="trains"><h3><a href="https://www.seat61.com/">The Man in Seat 61</a></h3><p class="on">Trains · seat61.com</p><p>Guides to travelling by train worldwide: routes, fares, sleeper train cabins and how to book tickets.</p></li>
+        <li style="--c: var(--rose)" data-line="sleepers" data-tags="trains, sleeper"><h3><a href="https://www.nightjet.com/">Nightjet</a></h3><p class="on">Sleepers · nightjet.com</p><p>Austrian Railways night trains across Europe, with seats, couchettes and sleeper cabins you can book end to end.</p></li>
+        <li style="--c: var(--rose)" data-line="sleepers" data-tags="trains, sleeper"><h3><a href="https://www.europeansleeper.eu/">European Sleeper</a></h3><p class="on">Sleepers · europeansleeper.eu</p><p>A cooperative running a sleeper train between Brussels, Amsterdam, Berlin and Prague, with couchettes and sleeper compartments.</p></li>
+        <li style="--c: var(--signal)" data-line="japan" data-tags="guides, trains"><h3><a href="https://www.japan-guide.com/">japan-guide.com</a></h3><p class="on">Japan · japan-guide.com</p><p>A long-standing travel guide to Japan: regions, rail passes, seasons and what to see in each city.</p></li>
+        <li style="--c: var(--olive)" data-line="cooking" data-tags="recipes"><h3><a href="https://www.seriouseats.com/">Serious Eats</a></h3><p class="on">Cooking · seriouseats.com</p><p>Recipes tested many times over, with the food science explained: why you salt meat early and how to get a good sear.</p></li>
+        <li style="--c: var(--olive)" data-line="cooking" data-tags="recipes, cheap"><h3><a href="https://www.budgetbytes.com/">Budget Bytes</a></h3><p class="on">Cooking · budgetbytes.com</p><p>Recipes priced out per serving, built around a few cheap staples and meals that keep for the week.</p></li>
+        <li style="--c: var(--violet)" data-line="work" data-tags="process"><h3><a href="https://basecamp.com/shapeup">Shape Up</a></h3><p class="on">Work · basecamp.com</p><p>A free book on shaping work into six-week cycles, writing pitches and setting an appetite before you start.</p></li>
+        <li style="--c: var(--t2)" data-line="" data-tags="maps"><h3><a href="https://en.wikipedia.org/wiki/Harry_Beck">Harry Beck</a></h3><p class="on">Unsorted · en.wikipedia.org</p><p>The engineering draughtsman who drew the 1933 London Underground diagram, the model for most transit maps since.</p></li>
+        <li style="--c: var(--t2)" data-line="" data-tags=""><h3><a href="https://news.ycombinator.com/">Hacker News</a></h3><p class="on">Unsorted · news.ycombinator.com</p><p>Links and discussion on programming, startups and science, ranked by votes.</p></li>
+      </ul>
+      <button class="btn" type="button" id="more" hidden></button>
+    </div>
+  </section>
 
-  // The route: the ring rides to the stop you're at.
-  const route = document.getElementById('route');
-  const train = route.querySelector('.train');
-  const links = [...route.querySelectorAll('a')];
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
-  let at = -1;
-  route.classList.add('live');
-  function setStop(i) {
-    if (i === at) return;
-    at = i;
-    links.forEach((a, k) => {
-      if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-      a.classList.toggle('passed', k <= i);
-      a.parentElement.classList.toggle('reached', k < i);
-    });
-    const r = route.getBoundingClientRect(), d = links[i].querySelector('.dot').getBoundingClientRect();
-    train.style.setProperty('--x', `${d.left - r.left - 4}px`);
-    train.style.setProperty('--y', `${d.top - r.top - 12}px`);
-    // the trunk fills to the train; on a branch it stops at the parent stop and the branch's stem carries on
-    const trunk = (links[i].closest('.branch')?.parentElement.querySelector(':scope > a .dot') || links[i].querySelector('.dot')).getBoundingClientRect();
-    route.style.setProperty('--fill', `${Math.max(0, trunk.top - r.top + 12 - 24)}px`);
-    train.style.setProperty('--tl', getComputedStyle(links[i]).getPropertyValue('--l'));
-  }
-  function locate() {
-    const line = window.innerHeight * 0.4;
-    let i = 0;
-    sections.forEach((s, k) => { if (s.getBoundingClientRect().top <= line) i = k; });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) i = sections.length - 1;
-    setStop(i);
-  }
-  let ticking = false;
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; locate(); }); } }, { passive: true });
-  window.addEventListener('resize', () => { at = -1; locate(); });
-  locate();
-})();
-</script>
+  <section class="in how" id="how" aria-labelledby="how-h">
+    <h2 class="title" id="how-h">Lines hold a lot, neatly.</h2>
+        <svg class="net wide" viewBox="0 0 1296 400" role="img" aria-label="A Travel line with stations on it; a Trains branch leaving it; and Nightjet, an interchange where Trains meets Sleepers">
+          <g class="tracks"><path style="--c: var(--teal)" d="M-1400 90H2800M470 90L640 260"/><path style="--c: var(--amber)" d="M640 260H2800"/><path style="--c: var(--rose)" d="M750 350H2800"/></g>
+          <g class="stops"><circle cx="330" cy="90" r="13"/><circle cx="700" cy="90" r="13"/><circle cx="880" cy="90" r="13"/><circle cx="1200" cy="90" r="13"/><circle cx="1180" cy="260" r="13"/><circle cx="1120" cy="350" r="13"/></g>
+          <circle class="big" cx="120" cy="90" r="30"/>
+          <g class="bullet"><circle cx="640" cy="260" r="34" style="fill: var(--amber)"/><text x="640" y="272" font-size="34">Tr</text></g><g class="bullet"><circle cx="750" cy="350" r="30" style="fill: var(--rose)"/><text x="750" y="361" font-size="30">Sl</text></g>
+          <path class="bar" d="M960 260V350" stroke-width="52"/><path class="bar in" d="M960 260V350" stroke-width="28"/>
+          <g class="labels"><text x="166" y="60">Rome2Rio</text><text x="686" y="236">Trains</text><text x="792" y="394">Sleepers</text><text x="1004" y="312">Nightjet</text></g>
+        </svg>
+    <div class="three">
+      <div>
+            <svg class="net narrow" viewBox="0 0 350 120" aria-hidden="true"><g class="tracks"><path style="--c: var(--teal)" d="M-600 80H1200"/></g><g class="stops"><circle cx="270" cy="80" r="10"/></g><circle class="big" cx="90" cy="80" r="24"/><g class="labels"><text x="80" y="36">Rome2Rio</text></g></svg>
+        <h3>A bookmark is a station.</h3>
+        <p>It keeps the page’s title, cover, tags, your note, and its text so you can search it.</p>
+      </div>
+      <div>
+            <svg class="net narrow" viewBox="0 0 350 180" aria-hidden="true"><g class="tracks"><path style="--c: var(--teal)" d="M-600 50H1200M50 50L130 130"/><path style="--c: var(--amber)" d="M130 130H1200"/></g><g class="stops"><circle cx="200" cy="50" r="10"/><circle cx="270" cy="130" r="10"/></g><g class="bullet"><circle cx="130" cy="130" r="26" style="fill: var(--amber)"/><text x="130" y="139" font-size="26">Tr</text></g><g class="labels"><text x="166" y="112">Trains</text></g></svg>
+        <h3>Lines grow branches.</h3>
+        <p>Type Travel/Trains as you save, and the branch is made for you.</p>
+      </div>
+      <div>
+            <svg class="net narrow" viewBox="0 0 350 190" aria-hidden="true"><g class="tracks"><path style="--c: var(--amber)" d="M-600 60H1200"/><path style="--c: var(--rose)" d="M-600 130H1200"/></g><path class="bar" d="M90 60V130" stroke-width="42"/><path class="bar in" d="M90 60V130" stroke-width="23"/><g class="labels"><text x="126" y="102">Nightjet</text><text x="250" y="40">Trains</text><text x="250" y="168">Sleepers</text></g></svg>
+        <h3>One page, two lines.</h3>
+        <p>File it under both. It stays one bookmark, with one set of notes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="in save" aria-labelledby="save-h">
+    <div>
+      <h2 class="title" id="save-h">Save it the second you see it.</h2>
+      <dl class="list">
+        <div><dt>One click</dt><dd>The toolbar button saves the page, then lets you pick a line.</dd></div>
+        <div><dt>Alt + Shift + S</dt><dd>The same, without touching the mouse.</dd></div>
+        <div><dt>Right-click</dt><dd>Keep a link, an image, or just the sentence you selected.</dd></div>
+        <div><dt>Everything you already have</dt><dd>Import Chrome bookmarks or Edge favorites. Folders become lines.</dd></div>
+      </dl>
+    </div>
+    <div class="shot" style="--c: var(--teal)">
+      <picture>
+        <source srcset="images/home/save-popup-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="images/home/save-popup-light.webp" width="760" height="780" loading="lazy" decoding="async" alt="The popup that opens when you save a page, with its line, tags and a note">
+      </picture>
+    </div>
+  </section>
+
+  <section class="in fix" aria-labelledby="fix-h">
+    <div class="pair">
+      <h2 class="title" id="fix-h">Links die. You’ll hear about it.</h2>
+      <p class="lede">Dead pages are flagged, and moved ones can be updated in one click. Nothing is deleted straight away: undo it, or restore it from Trash.</p>
+    </div>
+    <div class="shot" style="--c: var(--magenta)">
+      <picture>
+        <source srcset="images/home/health-sm-dark.webp" media="(max-width: 760px) and (prefers-color-scheme: dark)" width="588" height="678">
+        <source srcset="images/home/health-sm-light.webp" media="(max-width: 760px)" width="588" height="678">
+        <source srcset="images/home/health-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="images/home/health-light.webp" width="2000" height="1000" loading="lazy" decoding="async" alt="Linemark’s broken links page, where links are marked dead, moved or unverified">
+      </picture>
+    </div>
+  </section>
+
+  <section class="in also" aria-labelledby="also-h">
+    <h2 class="title" id="also-h">And it also does this.</h2>
+    <dl class="list">
+      <div><dt>Highlights</dt><dd>Keep a passage or an image, stored with the page it came from.</dd></div>
+      <div><dt>Smart lines</dt><dd>Keep a search, like #tag or site:, as a line that fills itself.</dd></div>
+      <div><dt>Address bar</dt><dd>Type lm, then Space, to search from anywhere in the browser.</dd></div>
+      <div><dt>Departures</dt><dd>Give a link a day to come back to, and it waits on the board.</dd></div>
+      <div><dt>Five views</dt><dd>Cards, list, headlines, a moodboard, and a network map of your library.</dd></div>
+      <div><dt>Make it yours</dt><dd>A site’s logo, one of 240 icons or any emoji, in the colours of London, Paris or Tokyo.</dd></div>
+      <div><dt>Suggestions</dt><dd>Where your browser has built-in AI, it can suggest a line, tags and a summary, on your computer.</dd></div>
+      <div><dt>Your year</dt><dd>Linemark Wrapped draws your year on the lines, with a picture to share.</dd></div>
+      <div><dt>Leaving</dt><dd>Export to HTML that any browser can import, or take a full backup.</dd></div>
+    </dl>
+  </section>
+
+  <section class="private" id="private" aria-labelledby="private-h">
+    <div class="in">
+      <div class="halves">
+        <h2 class="title" id="private-h">It stays on your computer.</h2>
+        <div class="facts">
+          <div><h3>No account, no tracking</h3><p>No sign-up, no analytics, no ads, no crash reporting. There is no Linemark server.</p></div>
+          <div><h3>Online only when you ask</h3><p>Saving a page, checking links or fetching previews. Linemark then talks to those websites directly.</p></div>
+          <div><h3>Sync is off until you turn it on</h3><p>Then your library is encrypted on your device, with your passphrase, before it goes to your own Google Drive.</p></div>
+        </div>
+      </div>
+      <!-- Google's review reads this part: the scope, what it is for, and the Limited Use statement. Keep it in step with PRIVACY.md. -->
+      <div class="halves google" id="google">
+        <div>
+          <h2>Your Google account</h2>
+          <p class="lede">Linemark only asks for it if you turn on sync. Everything else works without it.</p>
+          <div class="ask">
+            <p class="words">Linemark asks for one permission, to see, create, and delete its own configuration data in your Google Drive.</p>
+            <code>https://www.googleapis.com/auth/drive.appdata</code>
+            <p>This is a private app folder that only Linemark can use. It isn’t visible in your Drive, and Linemark can’t see any of your other files.</p>
+          </div>
+        </div>
+        <div class="facts">
+          <div><h3>What it stores there</h3><p>A few files holding your library, encrypted on your computer with a key made from your passphrase (AES-256-GCM) before they’re uploaded. Google only ever holds scrambled data, and your passphrase never leaves your device.</p></div>
+          <div><h3>What it doesn’t do</h3><p>The sign-in token stays in your browser, and nothing is sent to the developer. Your data isn’t sold, shared, or used for ads or anything other than syncing your own library.</p></div>
+          <div><h3>How to stop</h3><p>In Linemark, <strong>Settings → Sync → Delete cloud copy</strong> removes every Linemark file from your Drive. You can also remove its access from your <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</p></div>
+          <p class="note">Linemark’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The full details are in the <a href="privacy.html">privacy policy</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="install" aria-labelledby="install-h">
+    <div class="in pair">
+      <h2 class="big" id="install-h">Now you know where it is.</h2>
+      <div>
+        <p class="lede">Free, with no account. Brave, Vivaldi and other Chromium browsers install it from the Chrome Web Store.</p>
+        <div class="buttons"><a class="btn first" href="https://chromewebstore.google.com/detail/laapaiiaipeoilipnbhpjmjbdkomhjln">Add to Chrome</a><a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/linemark-%E2%80%94-bookmark-manag/dmcbfeidokchcjodabdggmgjcjmebbdg">Get it for Edge</a></div>
+      </div>
+    </div>
+      <svg class="calm wide" viewBox="0 0 1440 280" aria-hidden="true"><g class="tracks"><path style="--c: var(--cobalt)" d="M0 34H1440"/><path style="--c: var(--magenta)" d="M0 90H1440"/><path style="--c: var(--teal)" d="M0 146H1440"/><path style="--c: var(--amber)" d="M0 202H1440"/><path style="--c: var(--green)" d="M0 258H1440"/></g><g class="stops"><circle cx="66" cy="34" r="10"/><circle cx="256" cy="34" r="10"/><circle cx="446" cy="34" r="10"/><circle cx="636" cy="34" r="10"/><circle cx="826" cy="34" r="10"/><circle cx="1016" cy="34" r="10"/><circle cx="1206" cy="34" r="10"/><circle cx="1396" cy="34" r="10"/><circle cx="117" cy="90" r="10"/><circle cx="432" cy="90" r="10"/><circle cx="747" cy="90" r="10"/><circle cx="1062" cy="90" r="10"/><circle cx="1377" cy="90" r="10"/><circle cx="169" cy="146" r="10"/><circle cx="442" cy="146" r="10"/><circle cx="715" cy="146" r="10"/><circle cx="988" cy="146" r="10"/><circle cx="1261" cy="146" r="10"/><circle cx="92" cy="202" r="10"/><circle cx="323" cy="202" r="10"/><circle cx="554" cy="202" r="10"/><circle cx="785" cy="202" r="10"/><circle cx="1016" cy="202" r="10"/><circle cx="1247" cy="202" r="10"/><circle cx="143" cy="258" r="10"/><circle cx="333" cy="258" r="10"/><circle cx="523" cy="258" r="10"/><circle cx="713" cy="258" r="10"/><circle cx="903" cy="258" r="10"/><circle cx="1093" cy="258" r="10"/><circle cx="1283" cy="258" r="10"/></g></svg>
+      <svg class="calm narrow" viewBox="0 0 390 200" aria-hidden="true"><g class="tracks"><path style="--c: var(--cobalt)" d="M0 24H390"/><path style="--c: var(--magenta)" d="M0 64H390"/><path style="--c: var(--teal)" d="M0 104H390"/><path style="--c: var(--amber)" d="M0 144H390"/><path style="--c: var(--green)" d="M0 184H390"/></g><g class="stops"><circle cx="38" cy="24" r="7.5"/><circle cx="148" cy="24" r="7.5"/><circle cx="258" cy="24" r="7.5"/><circle cx="368" cy="24" r="7.5"/><circle cx="68" cy="64" r="7.5"/><circle cx="250" cy="64" r="7.5"/><circle cx="97" cy="104" r="7.5"/><circle cx="255" cy="104" r="7.5"/><circle cx="53" cy="144" r="7.5"/><circle cx="187" cy="144" r="7.5"/><circle cx="321" cy="144" r="7.5"/><circle cx="83" cy="184" r="7.5"/><circle cx="193" cy="184" r="7.5"/><circle cx="303" cy="184" r="7.5"/></g></svg>
+  </section>
+</main>
+
+<footer class="in">
+  <nav aria-label="More"><a href="privacy.html">Privacy policy</a><a href="https://github.com/EY4O/linemark/issues">Support</a><a href="https://github.com/EY4O/linemark">Source on GitHub</a><a href="mailto:support@eternalpose.io">support@eternalpose.io</a><a href="https://ko-fi.com/looneth">Support Linemark on Ko-fi</a></nav>
+  <p>The sample library names real public websites; the summaries are ours. Line icons from <a href="https://lucide.dev">Lucide</a>.</p>
+</footer>
+
 <script>
-// Hover pictures for the Save and Find lists: pointing at a row shows its picture in the figure beside the list.
-// Only where there is a mouse and the figure sits beside the list; the pictures load as the list comes near.
-(() => {
-  const able = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1181px)');
-  const S = (src, cap) => ({ src: `images/home/${src}.webp`, cap });
-  const SHOTS = {
-    keyboard: S('save-keyboard', 'Two shortcuts: save the page you’re on, or open your library.'),
-    rightclick: S('save-rightclick', 'The browser’s right-click menu, with Save page to Linemark.'),
-    branches: S('save-branches', 'Typing Cooking/Baking makes a Baking branch under Cooking.'),
-    highlights: S('save-highlights', 'Text selected on a page, kept as a highlight of it.'),
-    lines: S('save-lines', 'A link on three lines carries each line’s bullet.'),
-    tabs: S('save-tabs', 'A line’s menu: open its links as a tab group in its colour.'),
-    suggest: S('save-suggest', 'Suggestions from the browser’s built-in AI: a line, tags and a summary.'),
-    import: S('save-import', 'Settings: import your browser’s bookmarks, or keep tab groups as lines.'),
-    filters: S('find-filters', 'A tag has its own stop: every link tagged #japan.'),
-    omnibox: S('find-omnibox', 'Type lm and Space in the address bar to search Linemark.'),
-    smart: S('find-smart', 'A smart line keeps the search type:video, and fills itself.'),
-    departures: S('find-departures', 'Links due back today wait on the Departures board.'),
-    views: S('find-views', 'The network map: each link a station on its lines, in the shape of its kind.'),
-    yours: S('find-yours', 'Line colours after a city’s transit map, here Tokyo.'),
-    year: S('find-year', 'Wrapped: your year on the lines, month by month.'),
-  };
-  for (const fig of document.querySelectorAll('figure[data-swap]')) {
-    const list = fig.closest('.split').querySelector('.rows.swap');
-    const stage = fig.querySelector('.stage'), cap = fig.querySelector('figcaption'), base = cap.textContent;
-    const box = stage.querySelector('img'), imgs = new Map();
-    let leave = 0;
-    const load = () => {
-      for (const row of list.querySelectorAll('[data-shot]')) {
-        const k = row.dataset.shot;
-        if (!SHOTS[k] || imgs.has(k)) continue;
-        const i = new Image();
-        i.className = 'alt'; i.alt = ''; i.decoding = 'async';
-        i.width = box.width; i.height = box.height; i.src = SHOTS[k].src;
-        stage.append(i); imgs.set(k, i);
-      }
-    };
-    const show = (k) => {
-      clearTimeout(leave);
-      for (const [key, i] of imgs) i.classList.toggle('on', key === k);
-      for (const row of list.querySelectorAll('[data-shot]')) row.classList.toggle('on', row.dataset.shot === k);
-      cap.textContent = SHOTS[k]?.cap || base;
-    };
-    list.addEventListener('pointerover', (e) => {
-      if (!able.matches || e.pointerType !== 'mouse') return;
-      const row = e.target.closest('[data-shot]');
-      if (row) { load(); list.classList.add('live'); show(row.dataset.shot); }
+  // The sample library: filters the list above by the words typed and the line picked. Every word has to be in the
+  // title, text, tags, site or line, as in the extension; the passage that matched is marked.
+  (() => {
+    const $ = (s) => document.querySelector(s);
+    // id, name, colour, parent line
+    const LINES = [
+      ['reading', 'Reading', 'cobalt'],
+      ['type', 'Typography', 'green', 'reading'],
+      ['essays', 'Essays', 'slate', 'reading'],
+      ['design', 'Design', 'magenta'],
+      ['maps', 'Maps', 'clay', 'design'],
+      ['travel', 'Travel', 'teal'],
+      ['trains', 'Trains', 'amber', 'travel'],
+      ['sleepers', 'Sleepers', 'rose', 'trains'],
+      ['japan', 'Japan', 'signal', 'travel'],
+      ['cooking', 'Cooking', 'olive'],
+      ['work', 'Work', 'violet'],
+    ];
+    const parent = Object.fromEntries(LINES.map(([id, , , up]) => [id, up]));
+    const isOn = (item, line) => { for (let l = item.line; l; l = parent[l]) if (l === line) return true; return false; };
+    const items = [...document.querySelectorAll('#results li')].map((el) => {
+      const text = el.lastElementChild;
+      return { el, text, words: text.textContent, line: el.dataset.line, all: (el.textContent + ' ' + el.dataset.tags).toLowerCase() };
     });
-    list.addEventListener('pointerleave', () => { leave = setTimeout(() => show(null), 200); });
-    able.addEventListener('change', () => { if (!able.matches) show(null); });
-    new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting) && able.matches) { load(); io.disconnect(); } }, { rootMargin: '600px 0px' }).observe(list);
-  }
-})();
+    const input = $('#find'), chips = $('.chips'), more = $('#more'), PAGE = 8;
+    let line = '', all = false;
+
+    const chip = (id, name, color, n) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.line = id; b.append(name, ' ');
+      if (color) b.style.setProperty('--c', `var(--${color})`);
+      b.append(Object.assign(document.createElement('span'), { textContent: n }));
+      b.onclick = () => { line = id; all = false; draw(); };
+      chips.append(b);
+    };
+    chip('', 'All lines', '', items.length);
+    for (const [id, name, color] of LINES) chip(id, name, color, items.filter((i) => isOn(i, id)).length);
+
+    function draw() {
+      const q = input.value.trim().toLowerCase().replace(/\s+/g, ' '), words = q.split(' ').filter(Boolean);
+      const hits = items.filter((i) => (!line || isOn(i, line)) && words.every((w) => i.all.includes(w)));
+      const shown = new Set(all ? hits : hits.slice(0, PAGE));
+      for (const i of items) {
+        i.el.hidden = !shown.has(i);
+        i.text.textContent = i.words;
+        const low = i.words.toLowerCase(), found = [q, ...words].find((w) => w && low.includes(w));
+        if (!found || i.el.hidden) continue;
+        const at = low.indexOf(found), m = document.createElement('mark');
+        m.textContent = i.words.slice(at, at + found.length);
+        i.text.replaceChildren(i.words.slice(0, at), m, i.words.slice(at + found.length));
+      }
+      for (const b of chips.children) b.setAttribute('aria-pressed', b.dataset.line === line);
+      $('#count').textContent = hits.length === 0 ? (line ? 'Nothing on this line mentions that.' : 'Nothing in this library mentions that.') : hits.length === 1 ? '1 bookmark' : `${hits.length} bookmarks`;
+      more.hidden = shown.size === hits.length; more.textContent = `Show all ${hits.length}`;
+    }
+    input.oninput = () => { all = false; draw(); };
+    for (const b of document.querySelectorAll('.hints button')) b.onclick = () => { input.value = b.textContent; line = ''; all = false; draw(); };
+    // showing the rest puts the keyboard on the first link that was hidden
+    more.onclick = () => { const next = items.filter((i) => !i.el.hidden).length; all = true; draw(); items.filter((i) => !i.el.hidden)[next]?.el.querySelector('a').focus(); };
+    input.value = 'sleeper train';
+    $('#controls').hidden = false;
+    draw();
+  })();
 </script>
-<script src="hero.js" defer></script>
 </body>
 </html>

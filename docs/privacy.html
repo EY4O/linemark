@@ -7,52 +7,49 @@
 <meta name="description" content="How Linemark handles your data: local by default, nothing collected by the developer, optional end-to-end encrypted sync to your own Google Drive.">
 <!-- Publishable copy of PRIVACY.md (keep the two in step). Self-contained: no external fonts, scripts or trackers. -->
 <style>
-  @font-face { font-family: 'Archivo'; src: url('fonts/archivo-wdth.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+  @font-face { font-family: 'Archivo'; src: url('fonts/archivo-wdth.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
   :root {
-    --ink: #16171a; --ink-2: #474a51; --ink-3: #686b73; --ground: #f2f2ef; --surface: #ffffff; --rule: #e3e3df;
-    --band: #16171a; --band-ink: #f4f3ef; --brand: #ff5a1f; --brand-text: #c23c0b;
-    --teal: #0b7a75; --cobalt: #2f5bd8; --magenta: #c2255c; --amber: #f0a800;
-    color-scheme: light;
+    --ground: #ffffff; --surface: #f0f1f2; --ink: #16171a; --ink-2: #45484f; --ink-3: #656a73; --rule: #d9dbdf; --brand: #ff5a1f; --edge: clamp(20px, 5vw, 72px);
+    color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --ink: #ecebe7; --ink-2: #c0c2c7; --ink-3: #9a9da5; --ground: #0f1012; --surface: #18191c; --rule: #2a2c31; --brand-text: #ff7d4a; color-scheme: dark; }
+    :root { --ground: #0f1012; --surface: #1a1b1f; --ink: #f0efeb; --ink-2: #c0c2c7; --ink-3: #9a9da5; --rule: #33353b; }
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Archivo', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  ::selection { background: rgba(255, 90, 31, 0.2); }
-  a { color: var(--brand-text); text-underline-offset: 3px; }
-  a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
-  header { position: relative; background: var(--band); color: var(--band-ink); padding: 28px 0 30px; }
-  header::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--teal) 0 25%, var(--cobalt) 25% 50%, var(--magenta) 50% 75%, var(--amber) 75%); }
-  .wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 760; font-stretch: 87.5%; font-size: 1.375rem; letter-spacing: -0.02em; }
-  .bullet { width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #16171a; display: grid; place-items: center; font-weight: 800; font-stretch: 82%; font-size: 1rem; flex: none; }
-  h1 { margin: 18px 0 4px; font-size: 1.875rem; font-weight: 760; font-stretch: 85%; line-height: 1.08; letter-spacing: -0.02em; }
-  .meta { color: #a8aab0; font-size: 0.9375rem; }
-  main { padding-top: 32px; padding-bottom: 64px; }
-  .summary { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; }
+  *, ::before, ::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Archivo', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(255, 90, 31, 0.28); }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .top { max-width: calc(1296px + 2 * var(--edge)); margin: 0 auto; padding: 24px var(--edge) 0; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font-weight: 760; font-stretch: 87.5%; font-size: 1.375rem; letter-spacing: -0.02em; text-decoration: none; }
+  .wrap { max-width: calc(760px + 2 * var(--edge)); margin: 0 auto; padding-left: var(--edge); padding-right: var(--edge); }
+  .head { padding-top: clamp(40px, 6vw, 88px); }
+  h1 { margin: 0 0 12px; font-size: clamp(2.875rem, 7vw, 5rem); font-weight: 640; line-height: 0.98; letter-spacing: -0.045em; }
+  .meta { color: var(--ink-3); }
+  main { padding-top: 32px; padding-bottom: 80px; }
+  .summary { background: var(--surface); border-radius: 12px; padding: 28px; margin: 32px 0 48px; }
   .summary h2 { margin-top: 0; }
-  h2 { font-size: 1.375rem; font-weight: 740; font-stretch: 85%; letter-spacing: -0.01em; margin: 36px 0 8px; line-height: 1.2; }
-  h3 { font-size: 1.125rem; font-weight: 720; font-stretch: 87.5%; margin: 24px 0 6px; }
-  p, li { color: var(--ink-2); max-width: 70ch; }
+  h2 { font-size: clamp(1.625rem, 2.9vw, 2.125rem); font-weight: 660; letter-spacing: -0.03em; margin: 56px 0 12px; line-height: 1.12; text-wrap: balance; }
+  h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 32px 0 6px; }
+  p, li { color: var(--ink-2); text-wrap: pretty; }
   strong { color: var(--ink); }
   ul { padding-left: 1.25rem; }
-  li { margin: 6px 0; }
-  code { font-family: inherit; font-weight: 600; font-size: 0.875em; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; }
-  .table { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); margin: 12px 0; padding: 4px 8px; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
-  th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
+  li { margin: 8px 0; }
+  code { font-family: inherit; font-weight: 600; font-size: 0.9em; background: var(--surface); border-radius: 4px; padding: 1px 6px; overflow-wrap: anywhere; }
+  .table { overflow-x: auto; margin: 20px 0; border-top: 1px solid var(--rule); }
+  table { border-collapse: collapse; width: 100%; font-size: 1.0625rem; }
+  th, td { text-align: left; vertical-align: top; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
   th { color: var(--ink); font-weight: 650; width: 32%; }
-  tr:last-child th, tr:last-child td { border-bottom: 0; }
-  footer { border-top: 1px solid var(--rule); padding: 20px 0; color: var(--ink-3); font-size: 0.875rem; }
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; color: var(--ink-3); font-size: 1rem; }
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="brand"><span class="bullet" aria-hidden="true">L</span>Linemark</div>
-  <h1>Privacy policy</h1>
-  <div class="meta">Effective 27 December 2026</div>
-</div></header>
+<header>
+  <div class="top"><a class="brand" href="./"><img src="images/linemark.svg" width="32" height="32" alt="">Linemark</a></div>
+  <div class="wrap head"><h1>Privacy policy</h1><div class="meta">Effective 27 December 2026</div></div>
+</header>
 
 <main class="wrap">
   <p>Linemark is a bookmark manager for Chrome and other Chromium browsers. It is <strong>local by default</strong>: your library lives on your own computer, and the developer of Linemark never receives any of your data.</p>

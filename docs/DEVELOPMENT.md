@@ -24,7 +24,7 @@ js/bullets.js        Line bullets (letters, icon or emoji), the icon search and 
 js/icon-pack.js      Generated: the bundled Lucide icons (tools/build-icon-pack.mjs)
 js/brand-pack.js     Generated: the bundled site logos from Simple Icons (tools/build-brand-pack.mjs)
 tools/               build-icon-pack.mjs (icon pack), build-brand-pack.mjs (site logos), render-icons.mjs (extension icons),
-                     store-assets.mjs (store images), home-shots.mjs (homepage hover pictures), package.mjs (store ZIPs),
+                     store-assets.mjs (store images), home-shots.mjs (homepage pictures, light and dark), package.mjs (store ZIPs),
                      publish.mjs (store uploads)
 .github/workflows/   release.yml: tag a version to test, build and submit it to both stores (docs/RELEASING.md)
 store/               Store listing text (LISTING.md), promo art, demo library and rendered images
